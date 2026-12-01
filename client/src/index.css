@@ -399,6 +399,11 @@ body {
   border-color: #4da3ff;
 }
 
+.dark .tech-package-visual {
+  border-color: #334155;
+  background-image: linear-gradient(135deg, #172033, #1e293b);
+}
+
 .dark .tech-package-card:not(.tech-package-featured) [class~="text-[#0B3D91]"] {
   color: #93c5fd;
 }
