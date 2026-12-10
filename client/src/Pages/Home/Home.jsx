@@ -59,13 +59,63 @@ const Home = () => {
                 social media support—all tailored to your goals.
               </p>
               <a
-                href="/Agency-service"
+                href="/tech-service"
                 className="mt-5 inline-flex items-center gap-2 font-bold text-[#8fc8ff] hover:underline"
               >
                 Explore agency services
                 <ArrowUpRight size={17} aria-hidden="true" />
               </a>
             </article>
+          </div>
+        </div>
+      </section>
+      <section className="bg-[#071b38] px-5 py-16 text-white sm:px-8 lg:py-20">
+        <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_auto]">
+          <div className="max-w-3xl">
+            <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#4DA3FF]">
+              For business owners and teams
+            </p>
+            <h2 className="mt-3 text-3xl font-black leading-tight sm:text-4xl">
+              Need a digital agency? You’re in the right place.
+            </h2>
+            <p className="mt-5 leading-7 text-white/75">
+              IISL Digital works with clients on business websites, SEO, Google
+              and Meta Ads, e-commerce, and social media. We discuss your goals,
+              agree on the work, and help you move your project forward.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-2 text-sm font-semibold text-white/85">
+              {[
+                "Websites & e-commerce",
+                "SEO & online visibility",
+                "Google & Meta Ads",
+                "Social media",
+              ].map((service) => (
+                <span
+                  key={service}
+                  className="rounded-full border border-white/15 bg-white/5 px-3 py-2"
+                >
+                  {service}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
+            <a
+              href="/tech-service"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#4DA3FF] px-5 py-3 font-bold text-[#071b38] transition hover:bg-blue-300"
+            >
+              Explore agency services
+              <ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <a
+              href="https://wa.me/919310772538?text=Hello%20IISL%2C%20I%20am%20looking%20for%20digital%20services%20for%20my%20business."
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-white/20 px-5 py-3 font-bold text-white transition hover:bg-white/10"
+            >
+              <BriefcaseBusiness size={18} aria-hidden="true" />
+              Discuss a business project
+            </a>
           </div>
         </div>
       </section>

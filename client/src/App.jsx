@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { MessageCircle, MessageSquareText } from "lucide-react";
+import { MessageSquareText } from "lucide-react";
 
 import Topbar from "./Component/Topbar/Topbar";
 import Navbar from "./Component/Navbar/Navbar";
@@ -14,47 +14,71 @@ const Contact = lazy(() => import("./Pages/Contact/Contact"));
 const WhyUs = lazy(() => import("./Pages/WhyUs/WhyUs"));
 const Media = lazy(() => import("./Pages/Media/Media"));
 const TechService = lazy(() => import("./Pages/TechService/TechService"));
+const Careers = lazy(() => import("./Pages/Careers/Careers"));
 
 const pageMetadata = {
   "/": {
-    title: "IISL Delhi | Training Institute & Digital Agency",
+    title: "IISL Delhi | Computer Courses & Digital Agency in Rohini",
     description:
-      "IISL Delhi is a practical skills and language training institute and digital agency in Rohini, offering career-focused courses and website, SEO, advertising, and social media services.",
+      "IISL Delhi offers practical computer, digital marketing and language courses in Rohini, plus website development, SEO, Google Ads and social media services for businesses.",
+    keywords:
+      "IISL Delhi, training institute in Rohini, computer courses Delhi, digital marketing course, web development course, digital agency in Delhi",
   },
   "/about": {
-    title: "About IISL Delhi | Institute & Digital Agency",
+    title: "About IISL Delhi | Training Institute & Digital Agency",
     description:
-      "Learn about IISL Delhi: a practical skills and language training institute for learners and a digital agency helping businesses grow online.",
+      "Learn about IISL Delhi's practical training, career-focused courses and digital agency services for businesses in Rohini and across Delhi.",
+    keywords:
+      "about IISL Delhi, institute in Rohini, digital agency Delhi, skills training institute, Indian Institute of Skills and Languages",
   },
   "/why-us": {
-    title: "Why Choose IISL Delhi | Practical, Career-Focused Learning",
+    title: "Why Choose IISL Delhi | Practical Courses in Rohini",
     description:
-      "Discover IISL's practical learning, personal mentorship, career-focused skills, and student support in Rohini, Delhi.",
+      "Discover IISL's practical learning, trainer guidance, career-focused courses and student support in Rohini, Delhi.",
+    keywords:
+      "why choose IISL Delhi, best computer institute Rohini, practical training Delhi, career courses Rohini, student support",
   },
   "/courses": {
-    title: "Courses at IISL Delhi | Computer, Digital Marketing & Languages",
+    title: "Computer, Digital Marketing & Language Courses | IISL Delhi",
     description:
-      "Explore computer, digital marketing, web development, English, German, and French courses at IISL in Rohini, Delhi.",
+      "Explore computer, digital marketing, web development, English, German and French courses at IISL in Rohini, Delhi.",
+    keywords:
+      "computer course in Rohini, digital marketing course Delhi, web development course Delhi, English speaking course, German course Delhi, French course Delhi",
   },
   "/admission": {
-    title: "Admissions at IISL Delhi | Enquire About Courses",
+    title: "IISL Delhi Admissions | Apply for Courses in Rohini",
     description:
-      "Explore the IISL admission process and enquire about practical skills and language courses in Rohini, Delhi.",
+      "Check the IISL admission process and enquire about computer, digital marketing, web development and language courses in Rohini.",
+    keywords:
+      "IISL admission, course admission Delhi, computer course admission Rohini, institute admission Delhi",
   },
   "/contact": {
-    title: "Contact IISL Delhi | Rohini Sector 23",
+    title: "Contact IISL Delhi | Institute in Rohini Sector 23",
     description:
-      "Contact IISL about courses, admissions, or digital agency services. Find our training institute at Rohini Sector 23, Delhi.",
+      "Contact IISL Delhi for courses, admissions or digital agency services. Visit our institute at 647 Gram Sabha, Rohini Sector 23.",
+    keywords:
+      "IISL Delhi contact, institute in Rohini Sector 23, computer institute near me, digital agency contact Delhi",
   },
   "/media": {
-    title: "IISL Delhi Media Gallery | Campus Photos & Videos",
+    title: "IISL Delhi Gallery | Campus, Courses & Student Activities",
     description:
-      "View campus, classroom, workshop, and student moments from Indian Institute of Skills & Languages in Delhi.",
+      "View IISL Delhi campus photos, classroom activities, workshops and student moments from Rohini.",
+    keywords:
+      "IISL Delhi photos, institute gallery Rohini, campus photos Delhi, student activities",
   },
   "/tech-service": {
-    title: "Digital Marketing & Business Services | IISL Delhi",
+    title: "SEO & Digital Marketing Agency in Delhi | IISL Digital",
     description:
-      "Explore website development, SEO, Google and Meta Ads, e-commerce, political campaign, and social media management services from IISL in Delhi.",
+      "Website development, local SEO, Google and Meta Ads, e-commerce management and social media marketing services for businesses in Delhi.",
+    keywords:
+      "SEO agency in Delhi, digital marketing agency Delhi, website development Delhi, Google Ads agency Delhi, Meta Ads agency Delhi, social media marketing Delhi, e-commerce website development",
+  },
+  "/careers": {
+    title: "Careers at IISL Delhi | Job Openings in Rohini",
+    description:
+      "Explore career opportunities at IISL Delhi across teaching, admissions, operations and digital marketing.",
+    keywords:
+      "IISL careers, jobs in Rohini Delhi, digital marketing jobs Delhi, teaching jobs Delhi",
   },
 };
 
@@ -66,6 +90,7 @@ function AppContent() {
     const metadata = pageMetadata[location.pathname] ?? pageMetadata["/"];
     const pageUrl = new URL(location.pathname, window.location.origin).href;
     const description = document.querySelector('meta[name="description"]');
+    const keywords = document.querySelector('meta[name="keywords"]');
     const canonical = document.querySelector('link[rel="canonical"]');
     const openGraphTitle = document.querySelector('meta[property="og:title"]');
     const openGraphDescription = document.querySelector(
@@ -79,6 +104,7 @@ function AppContent() {
 
     document.title = metadata.title;
     description?.setAttribute("content", metadata.description);
+    keywords?.setAttribute("content", metadata.keywords ?? "");
     canonical?.setAttribute("href", pageUrl);
     openGraphTitle?.setAttribute("content", metadata.title);
     openGraphDescription?.setAttribute("content", metadata.description);
@@ -158,12 +184,14 @@ function AppContent() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/Agency-service" element={<TechService />} />
+            <Route path="/tech-service" element={<TechService />} />
             <Route path="/about" element={<About />} />
             <Route path="/why-us" element={<WhyUs />} />
             <Route path="/courses" element={<Course />} />
             <Route path="/media" element={<Media />} />
             <Route path="/admission" element={<Admission />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/careers" element={<Careers />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
@@ -171,26 +199,33 @@ function AppContent() {
 
       <Footer />
 
-      <div className="fixed bottom-3 right-3 z-50 flex flex-row gap-2 sm:bottom-5 sm:right-4 sm:flex-col sm:gap-1.5">
+      <div className="fixed bottom-3 left-3 right-3 z-50 flex items-end justify-between sm:bottom-5 sm:left-4 sm:right-4">
         <a
           href="https://wa.me/919310772538?text=Hello%20IISL%2C%20I%27d%20like%20to%20know%20more."
           target="_blank"
           rel="noreferrer"
           aria-label="Chat with IISL on WhatsApp"
           title="Chat with IISL on WhatsApp"
-          className="inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-amber-500 bg-amber-500 text-xs font-bold text-slate-950 shadow-md transition hover:-translate-y-0.5 hover:bg-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-700 sm:h-9 sm:w-auto sm:justify-start sm:rounded-lg sm:px-2.5 sm:shadow-md"
+          className="whatsapp-float-action inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-white/90 bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,.38)] transition hover:-translate-y-1 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
         >
-          <MessageCircle size={17} aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">WhatsApp</span>
+          <svg
+            viewBox="0 0 32 32"
+            width="27"
+            height="27"
+            fill="currentColor"
+            aria-hidden="true"
+            className="shrink-0"
+          >
+            <path d="M16.05 3.25A12.66 12.66 0 0 0 5.1 22.5L3.2 28.75l6.4-1.86A12.7 12.7 0 1 0 16.05 3.25Zm0 22.75a10.05 10.05 0 0 1-5.12-1.4l-.37-.22-3.8 1.1 1.12-3.7-.24-.38a10.08 10.08 0 1 1 8.41 4.6Zm5.52-7.54c-.3-.15-1.79-.88-2.07-.98-.28-.1-.48-.15-.69.15-.2.3-.79.98-.97 1.18-.18.2-.36.23-.66.08-.3-.15-1.27-.47-2.42-1.49-.89-.79-1.49-1.77-1.67-2.07-.18-.3-.02-.46.13-.61.14-.14.3-.36.46-.54.15-.18.2-.3.3-.51.1-.2.05-.38-.02-.53-.08-.15-.69-1.66-.94-2.28-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.53.08-.81.38-.28.3-1.07 1.05-1.07 2.55 0 1.5 1.1 2.95 1.25 3.15.15.2 2.16 3.3 5.24 4.63.73.32 1.3.51 1.75.65.73.23 1.4.2 1.93.12.59-.09 1.79-.73 2.04-1.44.25-.71.25-1.32.18-1.44-.08-.13-.28-.2-.58-.36Z" />
+          </svg>
         </a>
         <Link
           to="/contact"
           aria-label="Drop an enquiry"
           title="Drop an enquiry"
-          className="quick-enquiry-action inline-flex h-11 w-11 items-center justify-center gap-2 rounded-full border border-slate-200 bg-white text-xs font-bold text-[#082657] shadow-md transition hover:-translate-y-0.5 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3D91] sm:h-9 sm:w-auto sm:justify-start sm:rounded-lg sm:px-2.5 sm:shadow-md"
+          className="quick-enquiry-action inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-slate-100 bg-white text-[#082657] shadow-[0_8px_24px_rgba(15,23,42,.18)] transition hover:-translate-y-1 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3D91]"
         >
-          <MessageSquareText size={17} aria-hidden="true" />
-          <span className="sr-only sm:not-sr-only">Enquiry</span>
+          <MessageSquareText size={22} aria-hidden="true" />
         </Link>
       </div>
     </div>

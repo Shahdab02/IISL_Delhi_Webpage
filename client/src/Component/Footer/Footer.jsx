@@ -52,7 +52,8 @@ const Footer = () => {
                   <li><Link to="/about" className="transition-colors hover:text-[#4DA3FF]">About</Link></li>
                   <li><Link to="/why-us" className="transition-colors hover:text-[#4DA3FF]">Why Us</Link></li>
                   <li><Link to="/courses" className="transition-colors hover:text-[#4DA3FF]">Courses</Link></li>
-                  <li><Link to="/tech-service" className="transition-colors hover:text-[#4DA3FF]">Agency Services</Link></li>
+                  <li><Link to="/tech-service" className="transition-colors hover:text-[#4DA3FF]">Digital Agency Services</Link></li>
+                  <li><Link to="/careers" className="transition-colors hover:text-[#4DA3FF]">Careers</Link></li>
                   <li><Link to="/contact" className="transition-colors hover:text-[#4DA3FF]">Contact</Link></li>
                   <li><a href="https://blog.iisldelhi.com/all-blogs/" target="_blank" rel="noreferrer" className="transition-colors hover:text-[#4DA3FF]">IISL Blog</a></li>
                 </ul>

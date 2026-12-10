@@ -16,8 +16,8 @@ const Navbar = ({ isDarkMode, onToggleTheme }) => {
       path: "/",
     },
     {
-      name: "Agency Services",
-      path: "/Agency-service",
+      name: "Digital Agency",
+      path: "/tech-service",
     },
     {
       name: "About",
@@ -38,6 +38,10 @@ const Navbar = ({ isDarkMode, onToggleTheme }) => {
     {
       name: "Contact",
       path: "/contact",
+    },
+    {
+      name: "Careers",
+      path: "/careers",
     },
   ];
 

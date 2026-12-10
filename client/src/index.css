@@ -450,6 +450,52 @@ body {
   background-color: #475569;
 }
 
+.whatsapp-float-action {
+  position: relative;
+  isolation: isolate;
+  animation: whatsapp-float 2.8s ease-in-out infinite;
+}
+
+.whatsapp-float-action::before,
+.whatsapp-float-action::after {
+  position: absolute;
+  inset: -7px;
+  z-index: -1;
+  border: 2px solid rgb(37 211 102 / 55%);
+  border-radius: 9999px;
+  content: "";
+  pointer-events: none;
+  animation: whatsapp-pulse 2.2s ease-out infinite;
+}
+
+.whatsapp-float-action::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes whatsapp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes whatsapp-pulse {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.85);
+  }
+
+  75%,
+  100% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+}
+
 .dark .transport-step-card {
   border-color: #334155;
   background-color: #111827;
@@ -520,6 +566,31 @@ body {
   }
 }
 
+.tech-service-orbit {
+  animation: tech-service-orbit-spin 42s linear infinite;
+}
+
+.tech-service-float {
+  animation: tech-service-float 5.5s ease-in-out infinite;
+}
+
+@keyframes tech-service-orbit-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(1turn);
+  }
+}
+
+@keyframes tech-service-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
 @media (min-width: 768px) {
   .topbar-orbit {
     display: block;
@@ -528,6 +599,11 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .topbar-orbit,
+  .tech-service-orbit,
+  .tech-service-float,
+  .whatsapp-float-action,
+  .whatsapp-float-action::before,
+  .whatsapp-float-action::after,
   .content-reveal {
     animation: none;
     opacity: 1;
