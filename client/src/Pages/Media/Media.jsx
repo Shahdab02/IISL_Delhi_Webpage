@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowRight, Camera, Film, Play, Sparkles, Video } from "lucide-react";
 
-import iislimg1 from "../../assets/media/iislimg1.png";
+import iislimg1 from "../../assets/optimized/iislimg1.webp";
 import iislimg2 from "../../assets/media/iislimg2.jpeg";
 import media1 from "../../assets/optimized/media1.jpg";
 import media2 from "../../assets/optimized/media2.jpg";
@@ -47,6 +47,47 @@ const stats = [
 ];
 
 const categories = ["All", "Campus", "Learning", "Events", "Mentoring", "Career", "Highlights"];
+
+function LazyAutoplayVideo({ src, className }) {
+  const videoRef = useRef(null);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video) return undefined;
+
+    if (!("IntersectionObserver" in window)) {
+      video.src = src;
+      video.load();
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          video.src = src;
+          video.load();
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "300px 0px" },
+    );
+
+    observer.observe(video);
+    return () => observer.disconnect();
+  }, [src]);
+
+  return (
+    <video
+      ref={videoRef}
+      className={className}
+      muted
+      playsInline
+      loop
+      autoPlay
+      preload="none"
+    />
+  );
+}
 
 const Media = () => {
   const [selectedCategory, setSelectedCategory] = useState("All");
@@ -104,6 +145,7 @@ const Media = () => {
                     controls
                     playsInline
                     muted
+                    preload="metadata"
                   />
                 </div>
               )}
@@ -216,13 +258,9 @@ const Media = () => {
                     />
                   ) : (
                     <div className="relative h-80 w-full bg-slate-950">
-                      <video
+                      <LazyAutoplayVideo
                         src={item.src}
                         className="h-full w-full object-cover opacity-90"
-                        muted
-                        playsInline
-                        loop
-                        autoPlay
                       />
                       <div className="absolute inset-0 flex items-center justify-center bg-slate-950/20">
                         <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/85 text-slate-900 shadow-xl backdrop-blur-sm">

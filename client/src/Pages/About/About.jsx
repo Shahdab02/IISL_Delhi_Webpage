@@ -677,7 +677,7 @@ import {
 } from "lucide-react";
 
 import certificate from "../../assets/nsdc_certificate.jpeg";
-import marketingCertificate from "../../assets/optimized/marketing_certificate.webp";
+import marketingCertificate from "../../assets/optimized/marketing_certificate_compressed.webp";
 
 const courses = [
   {

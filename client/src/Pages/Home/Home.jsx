@@ -1,5 +1,5 @@
 import { ArrowUpRight, Award, BriefcaseBusiness, GraduationCap } from 'lucide-react'
-import marketingCertificate from '../../assets/optimized/marketing_certificate.webp'
+import marketingCertificate from '../../assets/optimized/marketing_certificate_compressed.webp'
 import Slider from './Slider'
 import WhyUs from './WhyUs'
 import About from './About'
@@ -178,7 +178,7 @@ const Home = () => {
         </div>
       </section>
       <WhyUs />
-      <Transportation />
+      {/* <Transportation /> */}
       <Placement />
       <Team />
     </div>

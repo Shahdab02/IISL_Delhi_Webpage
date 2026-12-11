@@ -206,12 +206,12 @@ function AppContent() {
           rel="noreferrer"
           aria-label="Chat with IISL on WhatsApp"
           title="Chat with IISL on WhatsApp"
-          className="whatsapp-float-action inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-white/90 bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,.38)] transition hover:-translate-y-1 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366]"
+          className="whatsapp-float-action inline-flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white/90 bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,.38)] transition hover:-translate-y-1 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:h-14 sm:w-14 sm:border-4"
         >
           <svg
             viewBox="0 0 32 32"
-            width="27"
-            height="27"
+            width="23"
+            height="23"
             fill="currentColor"
             aria-hidden="true"
             className="shrink-0"
@@ -223,9 +223,9 @@ function AppContent() {
           to="/contact"
           aria-label="Drop an enquiry"
           title="Drop an enquiry"
-          className="quick-enquiry-action inline-flex h-14 w-14 items-center justify-center rounded-full border-4 border-slate-100 bg-white text-[#082657] shadow-[0_8px_24px_rgba(15,23,42,.18)] transition hover:-translate-y-1 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3D91]"
+          className="quick-enquiry-action inline-flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-slate-100 bg-white text-[#082657] shadow-[0_8px_24px_rgba(15,23,42,.18)] transition hover:-translate-y-1 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3D91] sm:h-14 sm:w-14 sm:border-4"
         >
-          <MessageSquareText size={22} aria-hidden="true" />
+          <MessageSquareText size={19} aria-hidden="true" />
         </Link>
       </div>
     </div>

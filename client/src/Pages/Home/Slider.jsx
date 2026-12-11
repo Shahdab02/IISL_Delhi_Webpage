@@ -1,10 +1,10 @@
 import { useRef, useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 
-import hero1 from "../../assets/optimized/hero1.jpg";
-import hero2 from "../../assets/optimized/hero2.jpg";
-import hero3 from "../../assets/optimized/hero3.jpg";
-import hero4 from "../../assets/optimized/hero4.jpg";
+import hero1 from "../../assets/optimized/hero1.webp";
+import hero2 from "../../assets/optimized/hero2.webp";
+import hero3 from "../../assets/optimized/hero3.webp";
+import hero4 from "../../assets/optimized/hero4.webp";
 // import hero5 from "../../assets/hero5.png";
 
 const slides = [
@@ -16,16 +16,23 @@ const slides = [
 
 const Slider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
+  const [loadedSlides, setLoadedSlides] = useState(() => new Set([0]));
   const touchStart = useRef(null);
 
-  /*PREVIOUS  */
-  const previousSlide = () => {
-    setCurrentSlide((prev) => (prev - 1 + slides.length) % slides.length);
+  const showSlide = (index) => {
+    setLoadedSlides((loaded) => {
+      if (loaded.has(index)) return loaded;
+      return new Set(loaded).add(index);
+    });
+    setCurrentSlide(index);
   };
 
-  /*NEXT  */
+  const previousSlide = () => {
+    showSlide((currentSlide - 1 + slides.length) % slides.length);
+  };
+
   const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 1) % slides.length);
+    showSlide((currentSlide + 1) % slides.length);
   };
 
   return (
@@ -50,10 +57,10 @@ const Slider = () => {
           const deltaY = touch.clientY - start.y;
 
           if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
-            setCurrentSlide((prev) =>
+            showSlide(
               deltaX < 0
-                ? (prev + 1) % slides.length
-                : (prev - 1 + slides.length) % slides.length,
+                ? (currentSlide + 1) % slides.length
+                : (currentSlide - 1 + slides.length) % slides.length,
             );
           }
         }}
@@ -63,7 +70,7 @@ const Slider = () => {
           {slides.map((slide, index) => (
             <img
               key={index}
-              src={slide.src}
+              src={loadedSlides.has(index) ? slide.src : undefined}
               alt={slide.alt}
               width={slide.width}
               height={slide.height}
@@ -236,7 +243,7 @@ const Slider = () => {
                 >
                   <button
                     type="button"
-                    onClick={() => setCurrentSlide(index)}
+                    onClick={() => showSlide(index)}
                     aria-label={`Go to slide ${index + 1}`}
                     aria-current={isCurrentSlide ? "true" : undefined}
                     className="

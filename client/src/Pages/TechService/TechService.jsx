@@ -21,6 +21,32 @@ import iislLogo from "../../assets/optimized/logo.jpg";
 
 const WHATSAPP_NUMBER = "919310772538";
 const PHONE_NUMBER = "+919310772538";
+const serviceFilterLinkClass =
+  "min-h-11 shrink-0 snap-start whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-semibold text-slate-600 transition hover:bg-blue-50 hover:text-[#0B3D91] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#4DA3FF] sm:rounded-lg sm:border-b-2 sm:border-transparent sm:hover:border-[#4DA3FF] sm:hover:bg-transparent";
+
+const agencyServiceCards = [
+  { icon: Code2, title: "Websites", position: "left-0 top-[15%]", delay: "0s" },
+  { icon: Search, title: "SEO", position: "right-0 top-[15%]", delay: "0.8s" },
+  {
+    icon: Megaphone,
+    title: "Google Ads",
+    position: "right-0 top-[45%]",
+    delay: "1.6s",
+  },
+  {
+    icon: ShoppingBag,
+    title: "E-commerce",
+    position: "right-0 bottom-[7%]",
+    delay: "2.4s",
+  },
+  {
+    icon: PenLine,
+    title: "Social Media",
+    position: "left-0 bottom-[7%]",
+    delay: "1.2s",
+  },
+  { icon: BarChart3, title: "Meta Ads", position: "left-0 top-[45%]", delay: "2s" },
+];
 
 const seoPackages = [
   {
@@ -662,14 +688,14 @@ function LiveAgencyStat({ value, suffix = "", label }) {
   return (
     <div
       ref={statRef}
-      className="px-3 py-6 text-center sm:px-5 sm:py-8"
+      className="rounded-2xl border border-white/10 bg-white/[0.04] px-2 py-5 text-center transition duration-300 hover:-translate-y-0.5 hover:border-[#4DA3FF]/50 hover:bg-white/[0.08] hover:shadow-[0_12px_28px_rgba(2,6,23,.18)] motion-reduce:transition-none motion-reduce:hover:transform-none sm:px-5 sm:py-8"
       aria-label={`${value}${suffix} ${label}`}
     >
-      <p className="text-4xl font-black tracking-tight text-white sm:text-5xl">
+      <p className="text-3xl font-black tracking-tight text-white sm:text-5xl">
         {String(count).padStart(2, "0")}
         <span>{suffix}</span>
       </p>
-      <p className="mt-2 text-sm font-medium text-white/75 sm:text-base">
+      <p className="mt-2 text-xs font-medium text-white/75 sm:text-base">
         {label}
       </p>
     </div>
@@ -858,13 +884,13 @@ const TechService = () => {
         <div className="absolute -right-40 top-12 -z-10 h-104 w-104 rounded-full bg-[#4DA3FF]/15 blur-3xl" />
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(rgba(255,255,255,.5)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,.5)_1px,transparent_1px)] bg-size-[48px_48px] opacity-[0.08]" />
 
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-8 px-5 py-12 sm:gap-12 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_.9fr] lg:px-8 lg:py-24">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-[#ead9ff]">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold text-[#ead9ff] sm:px-4 sm:text-sm">
               <Sparkles size={16} aria-hidden="true" />
               IISL Digital Agency · Client services for businesses
             </div>
-            <h1 className="mt-6 max-w-3xl text-4xl font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
+            <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-[1.1] tracking-tight sm:mt-6 sm:text-5xl lg:text-6xl">
               A digital partner
               <span className="block text-[#4DA3FF]">for businesses ready to grow.</span>
             </h1>
@@ -907,49 +933,86 @@ const TechService = () => {
           </div>
 
           <div
-            className="relative mx-auto aspect-square w-full max-w-md"
+            className="relative mx-auto w-full max-w-md"
             role="img"
             aria-label="IISL Digital Agency services: website development, SEO, advertising, e-commerce, and social media"
           >
-            <div className="absolute inset-[12%] rounded-full bg-[#4DA3FF]/10 blur-3xl" />
-            <div className="tech-service-orbit absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/20" />
-            <div className="absolute left-1/2 top-1/2 aspect-square w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
+            <div className="grid grid-cols-2 gap-3 sm:hidden">
+              <div className="col-span-2 flex items-center gap-4 rounded-3xl border border-white/20 bg-white p-4 text-[#082657] shadow-xl shadow-black/15">
+                <img
+                  src={iislLogo}
+                  alt=""
+                  width="300"
+                  height="300"
+                  className="h-16 w-16 shrink-0 rounded-2xl object-contain"
+                />
+                <div>
+                  <p className="text-base font-black tracking-[0.14em]">
+                    IISL DIGITAL
+                  </p>
+                  <p className="mt-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-slate-500">
+                    Creative · Technology · Growth
+                  </p>
+                </div>
+              </div>
+              {agencyServiceCards.map(({ icon: Icon, title }) => (
+                <div
+                  key={title}
+                  className="group flex min-h-16 items-center gap-2.5 rounded-2xl border border-white/15 bg-white px-3 py-3 text-[#0B3D91] shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-[#4DA3FF]/60 hover:shadow-xl motion-reduce:transition-none motion-reduce:hover:transform-none"
+                  aria-hidden="true"
+                >
+                  <Icon
+                    size={20}
+                    strokeWidth={2}
+                    className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none"
+                  />
+                  <span className="text-xs font-bold leading-tight text-[#082657]">
+                    {title}
+                  </span>
+                </div>
+              ))}
+            </div>
 
-            {[
-              { icon: Code2, title: "Websites", position: "left-0 top-[15%]", delay: "0s" },
-              { icon: Search, title: "SEO", position: "right-0 top-[15%]", delay: "0.8s" },
-              { icon: Megaphone, title: "Google Ads", position: "right-0 top-[45%]", delay: "1.6s" },
-              { icon: ShoppingBag, title: "E-commerce", position: "right-0 bottom-[7%]", delay: "2.4s" },
-              { icon: PenLine, title: "Social Media", position: "left-0 bottom-[7%]", delay: "1.2s" },
-              { icon: BarChart3, title: "Meta Ads", position: "left-0 top-[45%]", delay: "2s" },
-            ].map(({ icon: Icon, title, position, delay }) => (
-              <div
-                key={title}
-                className={`tech-service-float absolute z-10 flex h-[4.5rem] w-[5.5rem] flex-col items-center justify-center rounded-2xl border border-white/20 bg-white text-[#0B3D91] shadow-xl shadow-black/15 ${position}`}
-                style={{ animationDelay: delay }}
-                aria-hidden="true"
-              >
-                <Icon size={21} strokeWidth={2} />
-                <span className="mt-1 text-[10px] font-bold leading-none text-[#082657]">
-                  {title}
+            <div className="relative hidden aspect-square sm:block">
+              <div className="absolute inset-[12%] rounded-full bg-[#4DA3FF]/10 blur-3xl" />
+              <div className="tech-service-orbit absolute left-1/2 top-1/2 aspect-square w-[82%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-white/20" />
+              <div className="absolute left-1/2 top-1/2 aspect-square w-[60%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10" />
+
+              {agencyServiceCards.map(
+                ({ icon: Icon, title, position, delay }) => (
+                  <div
+                    key={title}
+                    className={`tech-service-float group absolute z-10 flex h-[4.5rem] w-[5.5rem] flex-col items-center justify-center rounded-2xl border border-white/20 bg-white text-[#0B3D91] shadow-xl shadow-black/15 transition duration-300 hover:border-[#4DA3FF]/70 hover:shadow-[0_16px_36px_rgba(77,163,255,.28)] motion-reduce:transition-none ${position}`}
+                    style={{ animationDelay: delay }}
+                    aria-hidden="true"
+                  >
+                    <Icon
+                      size={21}
+                      strokeWidth={2}
+                      className="transition-transform duration-300 ease-out group-hover:scale-110 group-hover:-rotate-6 motion-reduce:transition-none"
+                    />
+                    <span className="mt-1 text-[10px] font-bold leading-none text-[#082657]">
+                      {title}
+                    </span>
+                  </div>
+                ),
+              )}
+
+              <div className="absolute left-1/2 top-1/2 z-20 flex w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border border-white/20 bg-white p-3.5 shadow-2xl shadow-black/25 sm:w-44 sm:p-4">
+                <img
+                  src={iislLogo}
+                  alt="IISL"
+                  width="300"
+                  height="300"
+                  className="h-24 w-24 rounded-2xl object-contain sm:h-28 sm:w-28"
+                />
+                <span className="mt-2 text-sm font-black tracking-[0.16em] text-[#082657]">
+                  IISL DIGITAL
+                </span>
+                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
+                  Creative · Technology · Growth
                 </span>
               </div>
-            ))}
-
-            <div className="absolute left-1/2 top-1/2 z-20 flex w-36 -translate-x-1/2 -translate-y-1/2 flex-col items-center rounded-3xl border border-white/20 bg-white p-3.5 shadow-2xl shadow-black/25 sm:w-44 sm:p-4">
-              <img
-                src={iislLogo}
-                alt="IISL"
-                width="300"
-                height="300"
-                className="h-24 w-24 rounded-2xl object-contain sm:h-28 sm:w-28"
-              />
-              <span className="mt-2 text-sm font-black tracking-[0.16em] text-[#082657]">
-                IISL DIGITAL
-              </span>
-              <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.12em] text-slate-500">
-                Creative · Technology · Growth
-              </span>
             </div>
           </div>
         </div>
@@ -957,9 +1020,9 @@ const TechService = () => {
 
       <section
         aria-label="IISL Digital agency service catalogue"
-        className="border-y border-white/10 bg-gradient-to-r from-[#071b38] via-[#0B3D91] to-[#071b38] px-5 py-5 sm:px-8 sm:py-7"
+        className="bg-gradient-to-r from-[#071b38] via-[#0B3D91] to-[#071b38] px-5 py-5 sm:px-8 sm:py-7"
       >
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-white/15 sm:grid-cols-3 sm:divide-y-0 lg:grid-cols-6">
+        <div className="mx-auto grid max-w-7xl grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-6">
           {agencyStats.map((stat) => (
             <LiveAgencyStat key={stat.label} {...stat} />
           ))}
@@ -967,86 +1030,95 @@ const TechService = () => {
       </section>
 
       <section className="tech-service-filterbar border-b border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-5 sm:px-8 md:flex-row md:items-center md:justify-between lg:px-8">
-          <p className="text-sm font-semibold text-slate-700">
-            Find the right service for your next step
-          </p>
-          <div className="flex flex-wrap gap-2">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-4 sm:px-8 md:flex-row md:items-center md:justify-between md:gap-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <p className="shrink-0 text-xs font-bold uppercase tracking-[0.12em] text-slate-500 sm:text-sm sm:normal-case sm:tracking-normal sm:text-slate-700">
+            <span className="sm:hidden">Explore services</span>
+            <span className="hidden sm:inline">
+              Find the right service for your next step
+            </span>
+            </p>
+            <span className="inline-flex shrink-0 items-center gap-1 text-[11px] font-semibold text-[#0B3D91] sm:hidden">
+              Swipe
+              <ArrowRight size={13} aria-hidden="true" />
+            </span>
+          </div>
+          <div className="tech-service-filter-scroll -mx-5 flex snap-x snap-mandatory gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0">
             <a
               href="#website-packages"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Website development
             </a>
             <a
               href="#seo-packages"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               SEO packages
             </a>
             <a
               href="#meta-ads-packages"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Meta Ads
             </a>
             <a
               href="#google-ads-packages"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Google Ads
             </a>
             <a
               href="#ecommerce-management"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               E-commerce management
             </a>
             <a
               href="#political-campaigns"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Political campaigns
             </a>
             <a
               href="#social-media-management"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Social media
             </a>
             <a
               href="#website-maintenance"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Website support
             </a>
             <a
               href="#landing-pages"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Landing pages
             </a>
             <a
               href="#brand-design"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Brand design
             </a>
             <a
               href="#content-creation"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Content creation
             </a>
             <a
               href="#analytics-tracking"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Analytics & tracking
             </a>
             <a
               href="#client-reviews"
-              className="rounded-full border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0B3D91]/40 hover:text-[#0B3D91]"
+              className={serviceFilterLinkClass}
             >
               Client reviews
             </a>

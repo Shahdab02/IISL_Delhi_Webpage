@@ -381,6 +381,15 @@ body {
   background-color: #111827;
 }
 
+.dark .tech-service-filterbar a {
+  color: #e2e8f0;
+}
+
+.dark .tech-service-filterbar a:hover {
+  background-color: #1e293b;
+  color: #f8fafc;
+}
+
 .dark .tech-service-section-heading [class~="text-[#4DA3FF]"] {
   color: #93c5fd;
 }
@@ -568,6 +577,16 @@ body {
 
 .tech-service-orbit {
   animation: tech-service-orbit-spin 42s linear infinite;
+}
+
+.tech-service-filter-scroll {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tech-service-filter-scroll::-webkit-scrollbar {
+  display: none;
 }
 
 .tech-service-float {

@@ -18,7 +18,7 @@ import shahdab from "../../assets/monu.jpeg"
 import simmi from "../../assets/optimized/simmi.jpg";
 import divya from "../../assets/optimized/divya.jpg";
 import lakshay from "../../assets/optimized/lakshay.jpg";
-import anushka from "../../assets/anushka.png";
+import anushka from "../../assets/optimized/anushka.webp";
 
 const teamImageDimensions = {
   "Sumit Agarwal": { width: 600, height: 600 },
