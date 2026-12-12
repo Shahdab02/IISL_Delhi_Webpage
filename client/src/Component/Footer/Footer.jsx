@@ -55,7 +55,7 @@ const Footer = () => {
                   <li><Link to="/tech-service" className="transition-colors hover:text-[#4DA3FF]">Digital Agency Services</Link></li>
                   <li><Link to="/careers" className="transition-colors hover:text-[#4DA3FF]">Careers</Link></li>
                   <li><Link to="/contact" className="transition-colors hover:text-[#4DA3FF]">Contact</Link></li>
-                  <li><a href="https://blog.iisldelhi.com/all-blogs/" target="_blank" rel="noreferrer" className="transition-colors hover:text-[#4DA3FF]">IISL Blog</a></li>
+                  <li><a href="https://blog.iisldelhi.com/" target="_blank" rel="noreferrer" className="transition-colors hover:text-[#4DA3FF]">IISL Blog</a></li>
                 </ul>
               </div>
 

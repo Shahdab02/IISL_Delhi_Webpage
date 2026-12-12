@@ -4,7 +4,7 @@ import Slider from './Slider'
 import WhyUs from './WhyUs'
 import About from './About'
 import Placement from './Placement'
-import Transportation from './Transportation'
+// import Transportation from './Transportation'
 import Team from './Team'
 
 const Home = () => {

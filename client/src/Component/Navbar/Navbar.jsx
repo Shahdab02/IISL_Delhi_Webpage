@@ -148,7 +148,7 @@ const Navbar = ({ isDarkMode, onToggleTheme }) => {
               );
             })}
             <a
-              href="https://blog.iisldelhi.com/all-blogs/"
+              href="https://blog.iisldelhi.com/"
               target="_blank"
               rel="noreferrer"
               className="font-medium text-[15px] text-[#082657]/80 transition-all duration-300 hover:text-[#082657]"
@@ -289,7 +289,7 @@ const Navbar = ({ isDarkMode, onToggleTheme }) => {
           );
         })}
         <a
-          href="https://blog.iisldelhi.com/all-blogs/"
+          href="https://blog.iisldelhi.com/"
           target="_blank"
           rel="noreferrer"
           onClick={() => setIsMenuOpen(false)}

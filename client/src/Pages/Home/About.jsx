@@ -7,7 +7,7 @@ import {
   Award,
   CheckCircle2,
 } from "lucide-react";
-import trainerCert from "../../assets/nsdc_certificate.jpeg";
+import trainerCert from "../../assets/optimized/media9.webp";
 
 const learningAreas = [
   "Computer & professional education",
