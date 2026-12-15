@@ -1,5 +1,7 @@
 import {
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
   BriefcaseBusiness,
   CheckCircle2,
   Code2,
@@ -11,6 +13,7 @@ import {
   Target,
   Users,
 } from "lucide-react";
+import { useRef, useState } from "react";
 
 import sir from "../../assets/optimized/summit_sir.jpg";
 // import shahdab from "../../assets/optimized/shahdab.jpg";
@@ -18,10 +21,12 @@ import shahdab from "../../assets/optimized/monu.webp";
 import simmi from "../../assets/optimized/simmi.jpg";
 import divya from "../../assets/optimized/divya.jpg";
 import lakshay from "../../assets/optimized/lakshay.jpg";
-import anushka from "../../assets/optimized/anushka.webp";
+// import anushka from "../../assets/optimized/anushka.webp";
+import priti from "../../assets/optimized/priti_ma'am.webp";
 
 const teamImageDimensions = {
   "Sumit Agarwal": { width: 600, height: 600 },
+  "Priti Gupta": { width: 600, height: 750 },
   "Lakshay Malhotra": { width: 600, height: 900 },
   "Md Shahdab": { width: 600, height: 795 },
   Simmi: { width: 600, height: 800 },
@@ -30,6 +35,9 @@ const teamImageDimensions = {
 };
 
 const Team = () => {
+  const [currentMember, setCurrentMember] = useState(0);
+  const touchStart = useRef(null);
+
   const teamMembers = [
     {
       name: "Sumit Agarwal",
@@ -40,6 +48,16 @@ const Team = () => {
       message:
         "Building a learning ecosystem where students gain practical skills, confidence, and career direction.",
       skills: ["Leadership", "Career Strategy", "Training"],
+    },
+    {
+      name: "Priti Gupta",
+      role: "Managing Director",
+      icon: BriefcaseBusiness,
+      image: priti,
+      color: "from-[#0B3D91] to-[#4DA3FF]",
+      message:
+        "Providing strategic leadership and supporting the institute's mission to deliver practical education and career-focused growth.",
+      skills: ["Leadership", "Management", "Strategic Planning"],
     },
     {
       name: "Lakshay Malhotra",
@@ -81,17 +99,27 @@ const Team = () => {
         "Helping students improve communication, language skills, confidence, and overall professional development.",
       skills: ["Mentorship", "Languages", "Personality Development"],
     },
-    {
-      name: "Anushka",
-      role: "Head of German Language & faculty",
-      icon: Languages,
-      image: anushka,
-      color: "from-amber-500 to-orange-700",
-      message:
-        "Teaching German language and guiding students as they build confidence and communication skills.",
-      skills: ["German", "Language Teaching", "Communication"],
-    },
+    // {
+    //   name: "Anushka",
+    //   role: "Head of German Language & faculty",
+    //   icon: Languages,
+    //   image: anushka,
+    //   color: "from-amber-500 to-orange-700",
+    //   message:
+    //     "Teaching German language and guiding students as they build confidence and communication skills.",
+    //   skills: ["German", "Language Teaching", "Communication"],
+    // },
   ];
+
+  const previousMember = () => {
+    setCurrentMember(
+      (currentMember - 1 + teamMembers.length) % teamMembers.length,
+    );
+  };
+
+  const nextMember = () => {
+    setCurrentMember((currentMember + 1) % teamMembers.length);
+  };
 
   const highlights = [
     {
@@ -259,15 +287,64 @@ const Team = () => {
             </p>
           </div>
 
-          {/* TEAM CARDS*/}
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          {/* TEAM CAROUSEL */}
+          <div
+            className="relative mx-auto max-w-7xl select-none"
+            onTouchStart={(event) => {
+              const touch = event.changedTouches[0];
+              touchStart.current = touch
+                ? { x: touch.clientX, y: touch.clientY }
+                : null;
+            }}
+            onTouchEnd={(event) => {
+              const start = touchStart.current;
+              const touch = event.changedTouches[0];
+              touchStart.current = null;
+
+              if (!start || !touch) return;
+
+              const deltaX = touch.clientX - start.x;
+              const deltaY = touch.clientY - start.y;
+
+              if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+                setCurrentMember(
+                  deltaX < 0
+                    ? (currentMember + 1) % teamMembers.length
+                    : (currentMember - 1 + teamMembers.length) %
+                        teamMembers.length,
+                );
+              }
+            }}
+          >
+            <div className="flex items-start gap-2 sm:gap-4">
+              <button
+                type="button"
+                onClick={previousMember}
+                aria-label="Previous team member"
+                className="mt-[171px] flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:bg-blue-600 hover:text-white sm:mt-[186px] sm:h-12 sm:w-12"
+              >
+                <ChevronLeft size={23} />
+              </button>
+
+              <div className="relative grid min-w-0 flex-1 grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
             {teamMembers.map((member, index) => {
               const Icon = member.icon;
+              const visiblePosition =
+                (index - currentMember + teamMembers.length) %
+                teamMembers.length;
 
               return (
                 <div
-                  key={index}
-                  className="group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition duration-500 hover:-translate-y-2 hover:shadow-2xl"
+                  key={member.name}
+                  className={`group overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-all duration-500 ${
+                    visiblePosition === 0
+                      ? "relative opacity-100"
+                      : visiblePosition === 1
+                        ? "absolute inset-0 pointer-events-none opacity-0 md:relative md:inset-auto md:pointer-events-auto md:opacity-100"
+                        : visiblePosition === 2
+                          ? "absolute inset-0 pointer-events-none opacity-0 lg:relative lg:inset-auto lg:pointer-events-auto lg:opacity-100"
+                          : "absolute inset-0 pointer-events-none opacity-0"
+                  }`}
                 >
                   {/* image area */}
                   <div className="relative h-97.5 overflow-hidden bg-slate-900 sm:h-105">
@@ -282,7 +359,7 @@ const Team = () => {
                           decoding="async"
                           style={
                             member.name === "Anushka"
-                              ? { objectPosition: "center 10%" }
+                              ? { objectPosition: "center 35%" }
                               : undefined
                           }
                           className="absolute inset-0 z-20 h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.01]"
@@ -319,6 +396,7 @@ const Team = () => {
                     <div className="absolute right-5 top-5 z-50 text-5xl font-black text-white/20">
                       0{index + 1}
                     </div>
+
                   </div>
 
                   {/* content */}
@@ -358,6 +436,17 @@ const Team = () => {
                 </div>
               );
             })}
+              </div>
+
+              <button
+                type="button"
+                onClick={nextMember}
+                aria-label="Next team member"
+                className="mt-[171px] flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-md transition hover:border-blue-600 hover:bg-blue-600 hover:text-white sm:mt-[186px] sm:h-12 sm:w-12"
+              >
+                <ChevronRight size={23} />
+              </button>
+            </div>
           </div>
         </div>
       </section>
