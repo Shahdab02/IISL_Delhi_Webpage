@@ -19,46 +19,46 @@ const Careers = lazy(() => import("./Pages/Careers/Careers"));
 
 const pageMetadata = {
   "/": {
-    title: "IISL Delhi | Computer Courses & Digital Agency in Rohini",
+    title: "IISL Delhi | Training Institute & Digital Agency in Rohini",
     description:
-      "IISL Delhi offers practical computer, digital marketing and language courses in Rohini, plus website development, SEO, Google Ads and social media services for businesses.",
+      "Courses in computer, digital marketing, web development and languages at IISL, Rohini, Delhi. Websites, SEO, Google & Meta Ads and social media for businesses.",
     keywords:
-      "IISL Delhi, training institute in Rohini, computer courses Delhi, digital marketing course, web development course, digital agency in Delhi",
+      "IISL Delhi, training institute Rohini Delhi, computer institute Rohini, computer courses Rohini, digital marketing course Rohini, web development course Delhi, English German French courses Rohini, digital marketing agency Rohini, SEO agency Delhi, website development Delhi, Google Ads management Delhi, Meta Ads agency Delhi, e-commerce website development Delhi, social media marketing Delhi",
   },
   "/about": {
-    title: "About IISL Delhi | Training Institute & Digital Agency",
+    title: "About IISL | Skills Institute & Digital Agency in Rohini",
     description:
-      "Learn about IISL Delhi's practical training, career-focused courses and digital agency services for businesses in Rohini and across Delhi.",
+      "Meet IISL, a practical skills and language training institute in Rohini, Delhi, and learn about IISL Digital's website, SEO, advertising and social media services.",
     keywords:
-      "about IISL Delhi, institute in Rohini, digital agency Delhi, skills training institute, Indian Institute of Skills and Languages",
+      "about IISL Delhi, Indian Institute of Skills and Languages, skills training institute Rohini, language institute Rohini Delhi, digital agency Rohini, IISL Digital Delhi",
   },
   "/why-us": {
-    title: "Why Choose IISL Delhi | Practical Courses in Rohini",
+    title: "Why Choose IISL? Practical Courses in Rohini, Delhi",
     description:
-      "Discover IISL's practical learning, trainer guidance, career-focused courses and student support in Rohini, Delhi.",
+      "Explore practical computer, technology, digital marketing and language training at IISL, with trainer guidance and learner support in Rohini, Delhi.",
     keywords:
-      "why choose IISL Delhi, best computer institute Rohini, practical training Delhi, career courses Rohini, student support",
+      "IISL training institute Rohini, practical computer training Rohini, career skills courses Delhi, digital marketing training Rohini, language classes Rohini Delhi, student support IISL",
   },
   "/courses": {
-    title: "Computer, Digital Marketing & Language Courses | IISL Delhi",
+    title: "Computer, Digital & Language Courses in Rohini | IISL",
     description:
-      "Explore computer, digital marketing, web development, English, German and French courses at IISL in Rohini, Delhi.",
+      "Explore computer, digital marketing, full stack web development, English, German and French courses at IISL's training institute in Rohini, Delhi.",
     keywords:
-      "computer course in Rohini, digital marketing course Delhi, web development course Delhi, English speaking course, German course Delhi, French course Delhi",
+      "computer courses Rohini Delhi, basic computer course Rohini, digital marketing course Rohini, full stack web development course Delhi, English speaking classes Rohini, German language course Delhi, French language course Delhi, skills training institute Rohini",
   },
   "/admission": {
-    title: "IISL Delhi Admissions | Apply for Courses in Rohini",
+    title: "Course Admissions in Rohini, Delhi | IISL Training Institute",
     description:
-      "Check the IISL admission process and enquire about computer, digital marketing, web development and language courses in Rohini.",
+      "Find out how to apply to IISL in Rohini, Delhi. Enquire about computer, digital marketing, web development, English, German and French courses.",
     keywords:
-      "IISL admission, course admission Delhi, computer course admission Rohini, institute admission Delhi",
+      "IISL course admission, training institute admission Rohini, computer course admission Delhi, digital marketing admission Rohini, web development course admission, language course admission Delhi",
   },
   "/contact": {
     title: "Contact IISL Delhi | Institute in Rohini Sector 23",
     description:
-      "Contact IISL Delhi for courses, admissions or digital agency services. Visit our institute at 647 Gram Sabha, Rohini Sector 23.",
+      "Contact IISL for course admissions or digital agency enquiries. Visit our training institute at 647 Gram Sabha, Rohini Sector 23, Delhi.",
     keywords:
-      "IISL Delhi contact, institute in Rohini Sector 23, computer institute near me, digital agency contact Delhi",
+      "IISL contact number, IISL address Rohini, training institute Rohini Sector 23, computer institute near Rohini Delhi, digital agency contact Rohini",
   },
   "/media": {
     title: "IISL Delhi Gallery | Campus, Courses & Student Activities",
@@ -68,14 +68,14 @@ const pageMetadata = {
       "IISL Delhi photos, institute gallery Rohini, campus photos Delhi, student activities",
   },
   "/tech-service": {
-    title: "SEO & Digital Marketing Agency in Delhi | IISL Digital",
+    title: "Digital Marketing & SEO Agency in Rohini, Delhi | IISL",
     description:
-      "Website development, local SEO, Google and Meta Ads, e-commerce management and social media marketing services for businesses in Delhi.",
+      "Grow your business with website development, local SEO, Google & Meta Ads, e-commerce and social media marketing from IISL Digital in Rohini, Delhi.",
     keywords:
-      "SEO agency in Delhi, digital marketing agency Delhi, website development Delhi, Google Ads agency Delhi, Meta Ads agency Delhi, social media marketing Delhi, e-commerce website development",
+      "digital marketing agency Rohini Delhi, SEO agency Rohini, local SEO services Delhi, website development Rohini, web design Delhi, Google Ads management Delhi, Meta Ads management Delhi, e-commerce website development Delhi, social media marketing agency Delhi, IISL Digital",
   },
   "/careers": {
-    title: "Careers at IISL Delhi | Job Openings in Rohini",
+    title: "Careers at IISL Delhi | Institute Jobs in Rohini",
     description:
       "Explore career opportunities at IISL Delhi across teaching, admissions, operations and digital marketing.",
     keywords:
@@ -94,9 +94,9 @@ function AppContent() {
     const course = getCourseBySlug(courseSlug);
     const metadata = course
       ? {
-          title: `${course.title} Course in Delhi | IISL`,
+          title: `${course.title} Course in Rohini, Delhi | IISL`,
           description: `${course.overview} Explore the ${course.duration} course roadmap, syllabus, practical projects and career directions at IISL Delhi.`,
-          keywords: `${course.title} course Delhi, ${course.title} syllabus, ${course.title} career opportunities, IISL Delhi`,
+          keywords: `${course.title} course Rohini, ${course.title} course Delhi, ${course.title} syllabus, ${course.title} course duration, ${course.title} career opportunities, training institute Rohini, IISL Delhi`,
         }
       : pageMetadata[location.pathname] ?? pageMetadata["/"];
     const pageUrl = new URL(location.pathname, window.location.origin).href;
