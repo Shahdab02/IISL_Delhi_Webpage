@@ -1,14 +1,15 @@
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
+import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { lazy, Suspense, useEffect, useState } from "react";
-import { MessageSquareText } from "lucide-react";
 
 import Topbar from "./Component/Topbar/Topbar";
 import Navbar from "./Component/Navbar/Navbar";
 import Footer from "./Component/Footer/Footer";
 import Home from "./Pages/Home/Home";
+import { getCourseBySlug } from "./Pages/Course/courseData";
 
 const About = lazy(() => import("./Pages/About/About"));
 const Course = lazy(() => import("./Pages/Course/Course"));
+const CourseDetail = lazy(() => import("./Pages/Course/CourseDetail"));
 const Admission = lazy(() => import("./Pages/Admission/Admission"));
 const Contact = lazy(() => import("./Pages/Contact/Contact"));
 const WhyUs = lazy(() => import("./Pages/WhyUs/WhyUs"));
@@ -87,7 +88,17 @@ function AppContent() {
   const [isDarkMode, setIsDarkMode] = useState(true);
 
   useEffect(() => {
-    const metadata = pageMetadata[location.pathname] ?? pageMetadata["/"];
+    const courseSlug = location.pathname.startsWith("/courses/")
+      ? location.pathname.slice("/courses/".length)
+      : "";
+    const course = getCourseBySlug(courseSlug);
+    const metadata = course
+      ? {
+          title: `${course.title} Course in Delhi | IISL`,
+          description: `${course.overview} Explore the ${course.duration} course roadmap, syllabus, practical projects and career directions at IISL Delhi.`,
+          keywords: `${course.title} course Delhi, ${course.title} syllabus, ${course.title} career opportunities, IISL Delhi`,
+        }
+      : pageMetadata[location.pathname] ?? pageMetadata["/"];
     const pageUrl = new URL(location.pathname, window.location.origin).href;
     const description = document.querySelector('meta[name="description"]');
     const keywords = document.querySelector('meta[name="keywords"]');
@@ -187,6 +198,7 @@ function AppContent() {
             <Route path="/tech-service" element={<TechService />} />
             <Route path="/about" element={<About />} />
             <Route path="/why-us" element={<WhyUs />} />
+            <Route path="/courses/:slug" element={<CourseDetail />} />
             <Route path="/courses" element={<Course />} />
             <Route path="/media" element={<Media />} />
             <Route path="/admission" element={<Admission />} />
@@ -199,35 +211,6 @@ function AppContent() {
 
       <Footer />
 
-      <div className="fixed bottom-3 left-3 right-3 z-50 flex items-end justify-between sm:bottom-5 sm:left-4 sm:right-4">
-        <a
-          href="https://wa.me/919310772538?text=Hello%20IISL%2C%20I%27d%20like%20to%20know%20more."
-          target="_blank"
-          rel="noreferrer"
-          aria-label="Chat with IISL on WhatsApp"
-          title="Chat with IISL on WhatsApp"
-          className="whatsapp-float-action inline-flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-white/90 bg-[#25D366] text-white shadow-[0_10px_30px_rgba(37,211,102,.38)] transition hover:-translate-y-1 hover:bg-[#20bd5a] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#25D366] sm:h-14 sm:w-14 sm:border-4"
-        >
-          <svg
-            viewBox="0 0 32 32"
-            width="23"
-            height="23"
-            fill="currentColor"
-            aria-hidden="true"
-            className="shrink-0"
-          >
-            <path d="M16.05 3.25A12.66 12.66 0 0 0 5.1 22.5L3.2 28.75l6.4-1.86A12.7 12.7 0 1 0 16.05 3.25Zm0 22.75a10.05 10.05 0 0 1-5.12-1.4l-.37-.22-3.8 1.1 1.12-3.7-.24-.38a10.08 10.08 0 1 1 8.41 4.6Zm5.52-7.54c-.3-.15-1.79-.88-2.07-.98-.28-.1-.48-.15-.69.15-.2.3-.79.98-.97 1.18-.18.2-.36.23-.66.08-.3-.15-1.27-.47-2.42-1.49-.89-.79-1.49-1.77-1.67-2.07-.18-.3-.02-.46.13-.61.14-.14.3-.36.46-.54.15-.18.2-.3.3-.51.1-.2.05-.38-.02-.53-.08-.15-.69-1.66-.94-2.28-.25-.6-.5-.52-.69-.53h-.59c-.2 0-.53.08-.81.38-.28.3-1.07 1.05-1.07 2.55 0 1.5 1.1 2.95 1.25 3.15.15.2 2.16 3.3 5.24 4.63.73.32 1.3.51 1.75.65.73.23 1.4.2 1.93.12.59-.09 1.79-.73 2.04-1.44.25-.71.25-1.32.18-1.44-.08-.13-.28-.2-.58-.36Z" />
-          </svg>
-        </a>
-        <Link
-          to="/contact"
-          aria-label="Drop an enquiry"
-          title="Drop an enquiry"
-          className="quick-enquiry-action inline-flex h-11 w-11 items-center justify-center rounded-full border-[3px] border-slate-100 bg-white text-[#082657] shadow-[0_8px_24px_rgba(15,23,42,.18)] transition hover:-translate-y-1 hover:bg-slate-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0B3D91] sm:h-14 sm:w-14 sm:border-4"
-        >
-          <MessageSquareText size={19} aria-hidden="true" />
-        </Link>
-      </div>
     </div>
   );
 }
