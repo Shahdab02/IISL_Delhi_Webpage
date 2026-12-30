@@ -21,8 +21,8 @@ const Placement = () => {
 	];
 
 	return (
-		<section className="bg-slate-50 px-5 py-16 text-slate-900 sm:px-8 lg:py-24">
-			<div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+		<section className="bg-slate-50 px-5 py-14 text-slate-900 sm:px-8 lg:py-18">
+			<div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
 				<div className="relative">
 					<img
 						src={placementImage}

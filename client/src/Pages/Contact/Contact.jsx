@@ -22,7 +22,7 @@ const Contact = () => {
         <div className="absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#0B3D91]/10 blur-3xl" />
         <div className="absolute -right-24 top-20 h-80 w-80 rounded-full bg-[#4DA3FF]/20 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-3 lg:py-24">
+        <div className="relative mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-3 lg:py-20">
           <div className="max-w-3xl">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#0B3D91]/20 bg-white px-4 py-2 text-sm font-semibold text-[#0B3D91] shadow-sm">
               <MessageCircle size={17} />
@@ -67,7 +67,7 @@ const Contact = () => {
       </section>
 
       {/* CONTACT INFORMATION */}
-      <section className="contact-info-section mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-3">
+      <section className="contact-info-section mx-auto max-w-7xl px-5 py-12 sm:px-8 lg:px-3">
         <div className="mb-10 text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0B3D91]">
             Get In Touch
@@ -163,7 +163,7 @@ const Contact = () => {
       </section>
 
       {/*CONTACT FORM SECTION*/}
-      <section id="contact-form" className="contact-form-section bg-white py-16 sm:py-20">
+      <section id="contact-form" className="contact-form-section bg-white py-14 sm:py-16">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:px-3">
           {/* LEFT CONTENT */}
           <div className="flex flex-col justify-center">
@@ -559,7 +559,7 @@ const Contact = () => {
       </section>
 
       {/*GOOGLE MAP SECTION*/}
-      <section className="contact-map-section bg-slate-50 py-16">
+      <section className="contact-map-section bg-slate-50 py-12">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-3">
           <div className="mb-8 text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0B3D91]">
@@ -587,7 +587,7 @@ const Contact = () => {
       </section>
 
       {/* FINAL CTA */}
-      <section className="px-5 py-16 sm:px-8">
+      <section className="px-5 py-12 sm:px-8">
         <div className="brand-gradient relative mx-auto max-w-7xl overflow-hidden rounded-3xl px-6 py-12 text-center shadow-2xl sm:px-10">
           <div className="absolute -left-20 -top-20 h-48 w-48 rounded-full bg-white/10" />
           <div className="absolute -bottom-20 -right-20 h-56 w-56 rounded-full bg-orange-400/20" />

@@ -4,14 +4,13 @@ import Slider from './Slider'
 import WhyUs from './WhyUs'
 import About from './About'
 import Placement from './Placement'
-// import Transportation from './Transportation'
 import Team from './Team'
 
 const Home = () => {
   return (
     <div>
       <Slider />
-      <section className="bg-white px-5 py-14 text-slate-900 sm:px-8 lg:py-20">
+      <section className="bg-white px-5 py-12 text-slate-900 sm:px-8 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#0B3D91]">
@@ -69,7 +68,7 @@ const Home = () => {
           </div>
         </div>
       </section>
-      <section className="bg-[#071b38] px-5 py-16 text-white sm:px-8 lg:py-20">
+      <section className="bg-[#071b38] px-5 py-14 text-white sm:px-8 lg:py-16">
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-[1fr_auto]">
           <div className="max-w-3xl">
             <p className="text-sm font-bold uppercase tracking-[0.16em] text-[#4DA3FF]">
@@ -120,7 +119,7 @@ const Home = () => {
         </div>
       </section>
       <About />
-      <section className="relative isolate overflow-hidden bg-slate-950 px-5 py-16 text-white sm:px-8 lg:py-24">
+      <section className="relative isolate overflow-hidden bg-slate-950 px-5 py-14 text-white sm:px-8 lg:py-18">
         <div className="pointer-events-none absolute -right-32 -top-32 -z-10 h-96 w-96 rounded-full bg-blue-600/25 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-40 left-1/4 -z-10 h-96 w-96 rounded-full bg-amber-500/10 blur-3xl" />
         <div className="mx-auto grid max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
@@ -178,7 +177,6 @@ const Home = () => {
         </div>
       </section>
       <WhyUs />
-      {/* <Transportation /> */}
       <Placement />
       <Team />
     </div>

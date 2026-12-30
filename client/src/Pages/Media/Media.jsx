@@ -102,7 +102,7 @@ const Media = () => {
       <section className="media-hero relative overflow-hidden bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950">
         <div className="media-hero-glow absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(90,45,143,0.25),transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(217,179,255,0.20),transparent_30%)]" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-semibold text-blue-100 backdrop-blur-md">
@@ -203,7 +203,7 @@ const Media = () => {
         </div>
       </section>
 
-      <section className="px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
+      <section className="px-5 py-12 sm:px-8 lg:px-12 lg:py-16">
         <div className="mx-auto max-w-7xl">
           <div className="mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
             <div>
@@ -295,7 +295,7 @@ const Media = () => {
         </div>
       </section>
 
-      <section className="px-5 pb-20 sm:px-8 lg:px-12">
+      <section className="px-5 pb-16 sm:px-8 lg:px-12">
         <div className="brand-gradient mx-auto max-w-7xl rounded-[2rem] p-8 text-white shadow-2xl shadow-blue-900/20 sm:p-12">
           <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
             <div className="max-w-2xl">

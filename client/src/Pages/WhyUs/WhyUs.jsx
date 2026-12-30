@@ -2,159 +2,162 @@ import {
   Award,
   BookOpen,
   BriefcaseBusiness,
-  BusFront,
   CheckCircle2,
   Code2,
   GraduationCap,
   Laptop,
   MessageCircle,
   Rocket,
-  ShieldCheck,
   Sparkles,
   Target,
   Users,
-  Zap,
-  Clock3,
   Layers3,
 } from "lucide-react";
 
 const WhyUs = () => {
   const stats = [
     {
+      number: "02",
+      label: "Ways to Grow",
+      icon: Sparkles,
+    },
+    {
+      number: "06",
+      label: "Featured Courses",
+      icon: BookOpen,
+    },
+    {
       number: "10+",
       label: "Computers",
       icon: Laptop,
     },
     {
-      number: "06",
-      label: "Career Courses",
-      icon: BookOpen,
-    },
-    {
-      number: "100%",
-      label: "Skill Focus",
-      icon: Target,
-    },
-    {
-      number: "1:1",
-      label: "Student Support",
-      icon: Users,
+      number: "Custom",
+      label: "Pricing by Scope",
+      icon: BriefcaseBusiness,
     },
   ];
 
   const features = [
     {
       icon: Target,
-      title: "Career-Focused Learning",
+      title: "Practical, Career-Focused Courses",
       description:
-        "Our learning approach focuses on practical skills that help students prepare for future academic and career opportunities.",
+        "Explore computer, technology, digital marketing and language courses with a practical learning focus.",
+      tag: "For Learners",
     },
     {
       icon: Laptop,
       title: "Hands-On Training",
       description:
-        "Students get practical computer-based learning so they can understand concepts by actually working on them.",
+        "Build confidence by practising concepts through computer-based activities, assignments and projects.",
+      tag: "For Learners",
     },
     {
       icon: Code2,
-      title: "Project-Based Learning",
+      title: "Guidance Along the Way",
       description:
-        "Students practice their knowledge through practical tasks, assignments and projects.",
+        "Get help understanding course options, learning steps and ways to prepare for your next goal.",
+      tag: "For Learners",
     },
     {
       icon: Users,
-      title: "Student-Centered Learning",
+      title: "A Supportive Learning Environment",
       description:
-        "We focus on individual student understanding, participation and continuous improvement.",
+        "Ask questions, strengthen your foundation and progress at a pace that supports your learning.",
+      tag: "For Learners",
     },
     {
       icon: BriefcaseBusiness,
-      title: "Career Guidance",
+      title: "Digital Services for Business",
       description:
-        "Students receive guidance related to skills, career preparation, interviews and future learning opportunities.",
+        "Explore website development, SEO, advertising, e-commerce and social media services for your business.",
+      tag: "For Businesses",
+    },
+    {
+      icon: Target,
+      title: "Scoped Around Your Goals",
+      description:
+        "Discuss your goals and priorities so the service plan fits the work you actually need.",
+      tag: "For Businesses",
+    },
+    {
+      icon: Code2,
+      title: "Practical Online Solutions",
+      description:
+        "Get support to build a stronger website, improve search visibility or manage digital campaigns.",
+      tag: "For Businesses",
     },
     {
       icon: MessageCircle,
-      title: "Doubt & Mentorship Support",
+      title: "Clear Project Conversations",
       description:
-        "Students can ask questions, clear doubts and receive personal guidance throughout their learning journey.",
-    },
-    {
-      icon: GraduationCap,
-      title: "Beginner-Friendly",
-      description:
-        "Our learning environment is suitable for beginners as well as students who want to improve their existing skills.",
-    },
-    {
-      icon: Zap,
-      title: "Skill Development",
-      description:
-        "We encourage students to continuously practice and develop relevant technical and professional skills.",
+        "Discuss scope, deliverables and timeline with our team before receiving a tailored quotation.",
+      tag: "For Businesses",
     },
   ];
 
   const highlights = [
-    "🚌 Free student transportation",
-    "💻 Practical and skill-oriented learning",
-    "🎯 Career-focused courses",
-    "🧑‍💻 Hands-on computer sessions",
-    "🚀 Project-based learning",
-    "💼 Career and interview guidance",
-    "👨‍🏫 Personal attention & doubt support",
-    "📚 Beginner-friendly learning environment",
+    "Practical courses for skill development",
+    "Hands-on computer learning and projects",
+    "Trainer guidance and course advice",
+    "Websites and e-commerce services",
+    "SEO and digital advertising support",
+    "Social media and content services",
+    "Project scope and pricing based on requirements",
   ];
 
   const learningSteps = [
     {
       number: "01",
-      title: "Learn",
+      title: "Share Your Goal",
       description:
-        "Understand concepts and build strong fundamentals with structured learning.",
+        "Tell us what you want to learn or what your business needs to achieve.",
       icon: BookOpen,
     },
     {
       number: "02",
-      title: "Practice",
+      title: "Choose a Path",
       description:
-        "Apply concepts through practical exercises and computer-based activities.",
-      icon: Laptop,
+        "Explore a suitable course or define the scope of a digital project.",
+      icon: Target,
     },
     {
       number: "03",
-      title: "Build",
+      title: "Learn or Launch",
       description:
-        "Work on practical projects and strengthen your technical skills.",
+        "Build skills through practice, or work with IISL Digital on agreed services.",
       icon: Code2,
     },
     {
       number: "04",
-      title: "Grow",
+      title: "Move Forward",
       description:
-        "Prepare for further studies, career opportunities and continuous learning.",
+        "Apply what you learn or keep improving your business's digital presence.",
       icon: Rocket,
     },
   ];
 
   const learningModel = [
     {
-      icon: BookOpen,
-      title: "Concepts",
-      description: "Strong fundamentals",
+      icon: Users,
+      title: "Understand",
+      description: "Listen to goals and requirements",
     },
     {
-      icon: Laptop,
-      title: "Practice",
-      description: "Hands-on learning",
+      icon: Target,
+      title: "Plan",
+      description: "Choose the right course or scope",
     },
     {
       icon: Layers3,
-      title: "Projects",
-      description: "Real-world practice",
+      title: "Deliver",
+      description: "Practical learning or agreed services",
     },
     {
-      icon: BriefcaseBusiness,
-      title: "Career",
-      description: "Future preparation",
+      icon: Rocket,
+      title: "Grow",
+      description: "Build skills or online presence",
     },
   ];
 
@@ -166,25 +169,25 @@ const WhyUs = () => {
         <div className="absolute -top-24 -right-24 h-72 w-72 rounded-full bg-blue-500/20 blur-3xl" />
         <div className="absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-blue-400/20 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 lg:px-12 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-12 lg:py-20">
           <div className="grid items-center gap-12 lg:grid-cols-2">
             {/* Left */}
             <div>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur-md">
                 <Sparkles size={17} className="text-yellow-300" />
-                Why Choose IISL?
+                Institute + Digital Agency
               </div>
 
               <h1 className="max-w-3xl text-4xl font-black leading-tight sm:text-5xl lg:text-6xl">
-                Learn Today.
-                <span className="block text-blue-300">Grow Tomorrow.</span>
+                Your Next Step.
+                <span className="block text-blue-300">Built Around Your Goals.</span>
               </h1>
 
               <p className="mt-6 max-w-2xl text-base leading-7 text-blue-100 sm:text-lg">
-                Indian Institute of Skills & Language focuses on practical
-                education, relevant technology skills and student-focused
-                guidance to help learners build confidence and prepare for their
-                future.
+                IISL supports learners with practical training in Rohini and
+                helps businesses grow online through tailored digital services.
+                Choose a course for your next skill, or talk with our agency
+                about your business goals.
               </p>
 
               <div className="mt-8 flex flex-col gap-4 sm:flex-row">
@@ -192,16 +195,16 @@ const WhyUs = () => {
                   href="/courses"
                   className="inline-flex items-center justify-center gap-2 rounded-xl bg-white px-6 py-3.5 font-bold text-blue-900 shadow-xl transition hover:-translate-y-1 hover:bg-blue-50"
                 >
-                  Explore Courses
+                  For Learners: Explore Courses
                   <Rocket size={18} />
                 </a>
 
                 <a
-                  href="/contact"
+                  href="/tech-service"
                   className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3.5 font-bold text-white backdrop-blur-md transition hover:bg-white/20"
                 >
-                  Talk to Us
-                  <MessageCircle size={18} />
+                  For Businesses: Agency Services
+                  <BriefcaseBusiness size={18} />
                 </a>
               </div>
             </div>
@@ -216,9 +219,9 @@ const WhyUs = () => {
 
                   <div>
                     <p className="text-sm text-blue-200">
-                      Indian Institute of
+                      IISL
                     </p>
-                    <h3 className="font-bold">Skills & Language</h3>
+                    <h3 className="font-bold">Two Ways to Grow</h3>
                   </div>
                 </div>
 
@@ -233,7 +236,15 @@ const WhyUs = () => {
                       >
                         <Icon size={21} className="mb-3 text-blue-200" />
 
-                        <h4 className="text-2xl font-black">{stat.number}</h4>
+                        <h4
+                          className={`font-black leading-tight ${
+                            stat.number === "Custom"
+                              ? "text-xl sm:text-2xl"
+                              : "text-2xl"
+                          }`}
+                        >
+                          {stat.number}
+                        </h4>
 
                         <p className="mt-1 text-xs text-blue-100 sm:text-sm">
                           {stat.label}
@@ -263,7 +274,13 @@ const WhyUs = () => {
                   <Icon size={21} />
                 </div>
 
-                <h3 className="text-2xl font-black text-slate-900">
+                <h3
+                  className={`font-black leading-tight text-slate-900 ${
+                    stat.number === "Custom"
+                      ? "text-xl sm:text-2xl"
+                      : "text-2xl"
+                  }`}
+                >
                   {stat.number}
                 </h3>
 
@@ -277,37 +294,39 @@ const WhyUs = () => {
       </section>
 
       {/* ================= INTRO ================= */}
-      <section className="px-5 py-20 sm:px-8 lg:px-12">
+      <section className="px-5 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           {/* Left */}
           <div>
             <span className="inline-flex rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">
-              Why IISL?
+              Our Two Services
             </span>
 
             <h2 className="mt-5 text-3xl font-black leading-tight text-slate-900 sm:text-4xl">
-              Education That Focuses on
-              <span className="text-blue-600"> Skills & Growth</span>
+              Practical Learning.
+              <span className="block text-blue-600">
+                Purposeful Digital Work.
+              </span>
             </h2>
 
             <p className="mt-5 leading-8 text-slate-600">
-              At Indian Institute of Skills & Language, our focus is to create a
-              practical and supportive learning environment where students can
-              understand concepts, practice skills and gain confidence.
+              IISL brings together a training institute for learners and a
+              digital agency for businesses. Both are based on understanding
+              what people need and helping them take a practical next step.
             </p>
 
             <p className="mt-4 leading-8 text-slate-600">
-              We combine structured learning with practical computer sessions,
-              projects, guidance and student support so learners can continue
-              developing their skills step by step.
+              Learners can explore computer, technology, digital marketing and
+              language courses. Businesses can discuss websites, SEO,
+              advertising, e-commerce and social media support.
             </p>
 
             <div className="mt-7 space-y-3">
               {[
-                "Practical learning approach",
-                "Student-focused environment",
-                "Career-oriented skill development",
-                "Hands-on computer practice",
+                "Practical, trainer-guided learning",
+                "Courses for different skill levels",
+                "Digital services scoped to your goals",
+                "Custom quotation based on project requirements",
               ].map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
                   <CheckCircle2
@@ -329,74 +348,30 @@ const WhyUs = () => {
                 </div>
 
                 <h3 className="text-2xl font-black text-slate-900">
-                  Build Skills With Confidence
+                  Support for People and Businesses
                 </h3>
 
                 <p className="mt-4 leading-7 text-slate-600">
-                  Learn step by step, practice regularly and develop the
-                  confidence required to move towards your academic and
-                  professional goals.
+                  Learn a useful skill with IISL, or partner with IISL Digital
+                  to strengthen your online presence. We’ll help you understand
+                  the next step that fits your goals.
                 </p>
 
                 <div className="mt-7 grid grid-cols-2 gap-4">
                   <div className="rounded-2xl bg-slate-50 p-4">
-                    <ShieldCheck className="text-blue-600" size={22} />
+                    <GraduationCap className="text-blue-600" size={22} />
                     <p className="mt-3 text-sm font-bold">
-                      Supportive Environment
+                      Institute
                     </p>
                   </div>
 
                   <div className="rounded-2xl bg-slate-50 p-4">
-                    <Clock3 className="text-blue-600" size={22} />
+                    <BriefcaseBusiness className="text-blue-600" size={22} />
                     <p className="mt-3 text-sm font-bold">
-                      Structured Learning
+                      Digital Agency
                     </p>
                   </div>
                 </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ================= FREE TRANSPORTATION ================= */}
-      <section className="px-5 pb-10 sm:px-8 lg:px-12">
-        <div className="mx-auto max-w-7xl">
-          <div className="brand-gradient relative overflow-hidden rounded-3xl p-6 text-white shadow-2xl shadow-blue-500/20 sm:p-8 lg:p-10">
-            <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-white/10 blur-2xl" />
-            <div className="absolute -bottom-20 -left-10 h-48 w-48 rounded-full bg-blue-300/10 blur-2xl" />
-
-            <div className="relative flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
-              <div className="flex items-start gap-4 sm:gap-5">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-white/15 shadow-lg backdrop-blur-md sm:h-16 sm:w-16">
-                  <BusFront size={30} />
-                </div>
-
-                <div>
-                  <div className="mb-2 flex items-center gap-2">
-                    <Sparkles size={16} className="text-yellow-300" />
-
-                    <span className="text-xs font-bold uppercase tracking-wider text-blue-100 sm:text-sm">
-                      Special Student Facility
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-black sm:text-3xl">
-                    Free Student Transportation
-                  </h3>
-
-                  <p className="mt-2 max-w-2xl text-sm leading-6 text-blue-100 sm:text-base">
-                    Convenient transportation support for eligible students,
-                    making it easier and more comfortable to attend classes.
-                  </p>
-                </div>
-              </div>
-
-              <div className="shrink-0 rounded-2xl bg-white/10 px-5 py-3 text-center backdrop-blur-md">
-                <p className="text-xs font-semibold uppercase tracking-wider text-blue-100">
-                  Student Benefit
-                </p>
-                <p className="mt-1 font-black text-white">FREE TRANSPORT</p>
               </div>
             </div>
           </div>
@@ -404,21 +379,21 @@ const WhyUs = () => {
       </section>
 
       {/* ================= FEATURES ================= */}
-      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12">
+      <section className="bg-white px-5 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">
-              Our Highlights
+              For Learners & Businesses
             </span>
 
             <h2 className="mt-5 text-3xl font-black sm:text-4xl">
-              Everything Students Need to
-              <span className="text-blue-600"> Keep Growing</span>
+              Reasons to Choose
+              <span className="text-blue-600"> IISL</span>
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              We create an environment where students can learn, practice, ask
-              questions and continuously improve their skills.
+              From hands-on training to project-based digital support, we focus
+              on practical work shaped around your goals.
             </p>
           </div>
 
@@ -450,22 +425,22 @@ const WhyUs = () => {
       </section>
 
       {/* ================= HIGHLIGHTS ================= */}
-      <section className="bg-slate-50 px-5 py-20 sm:px-8 lg:px-12">
+      <section className="bg-slate-50 px-5 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           {/* Left */}
           <div>
             <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-blue-700 shadow-sm">
-              Student Benefits
+              A Practical Approach
             </span>
 
             <h2 className="mt-5 text-3xl font-black sm:text-4xl">
-              A Learning Environment Designed for
-              <span className="text-blue-600"> Students</span>
+              Clear Steps for
+              <span className="text-blue-600"> Better Outcomes</span>
             </h2>
 
             <p className="mt-5 leading-7 text-slate-600">
-              Our aim is to make learning practical, accessible and engaging
-              while helping students build confidence in their skills.
+              Whether you want to learn or grow your business online, we start
+              by understanding what you want to achieve.
             </p>
 
             <div className="mt-8 grid gap-3 sm:grid-cols-2">
@@ -492,9 +467,9 @@ const WhyUs = () => {
               </div>
 
               <div>
-                <h3 className="text-xl font-black">Our Learning Approach</h3>
+                <h3 className="text-xl font-black">How We Work</h3>
                 <p className="text-sm text-slate-500">
-                  Simple. Practical. Focused.
+                  Listen. Plan. Deliver. Grow.
                 </p>
               </div>
             </div>
@@ -528,21 +503,21 @@ const WhyUs = () => {
       </section>
 
       {/* ================= LEARNING JOURNEY ================= */}
-      <section className="bg-white px-5 py-20 sm:px-8 lg:px-12">
+      <section className="bg-white px-5 py-16 sm:px-8 lg:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mx-auto max-w-3xl text-center">
             <span className="inline-flex rounded-full bg-blue-50 px-4 py-2 text-sm font-bold text-blue-700">
-              Learning Journey
+              Our Process
             </span>
 
             <h2 className="mt-5 text-3xl font-black sm:text-4xl">
-              Learn. Practice. Build.
-              <span className="text-blue-600"> Grow.</span>
+              From Your Goal to Your
+              <span className="text-blue-600"> Next Step.</span>
             </h2>
 
             <p className="mt-4 leading-7 text-slate-600">
-              A simple learning journey that helps students move from
-              understanding concepts to applying their skills.
+              A straightforward path for learners choosing a course and
+              businesses planning a digital project.
             </p>
           </div>
 
@@ -578,30 +553,30 @@ const WhyUs = () => {
       </section>
 
       {/* ================= STUDENT ENVIRONMENT ================= */}
-      <section className="bg-slate-950 px-5 py-20 text-white sm:px-8 lg:px-12">
+      <section className="bg-slate-950 px-5 py-16 text-white sm:px-8 lg:px-12">
         <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-2">
           <div>
             <span className="inline-flex rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm font-bold text-blue-200">
-              Student Environment
+              Support That Fits Your Needs
             </span>
 
             <h2 className="mt-5 text-3xl font-black sm:text-4xl">
-              Learn in a
-              <span className="text-blue-300"> Supportive Environment</span>
+              Practical Support for
+              <span className="text-blue-300"> Every Goal</span>
             </h2>
 
             <p className="mt-5 max-w-2xl leading-8 text-slate-300">
-              Students need more than just course content. They need
-              opportunities to practice, ask questions, receive guidance and
-              build confidence.
+              Learners need a clear path to build skills. Businesses need
+              digital work shaped around their audience and priorities. IISL
+              supports both with practical guidance.
             </p>
 
             <div className="mt-8 space-y-4">
               {[
-                "Practical computer-based learning",
-                "Personal attention and doubt support",
-                "Project and assignment practice",
-                "Career-oriented guidance",
+                "Courses in computer, technology and languages",
+                "Practical learning with trainer guidance",
+                "Websites, SEO and digital advertising",
+                "E-commerce and social media services",
               ].map((item, index) => (
                 <div key={index} className="flex items-center gap-3">
                   <CheckCircle2
@@ -619,34 +594,34 @@ const WhyUs = () => {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-              <Laptop className="text-blue-300" size={28} />
-              <h3 className="mt-5 text-xl font-black">Practical</h3>
+              <GraduationCap className="text-blue-300" size={28} />
+              <h3 className="mt-5 text-xl font-black">Learn</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Learn by doing and practicing.
+                Develop skills through practice.
               </p>
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
-              <Users className="text-blue-300" size={28} />
-              <h3 className="mt-5 text-xl font-black">Support</h3>
+              <BriefcaseBusiness className="text-blue-300" size={28} />
+              <h3 className="mt-5 text-xl font-black">Plan</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Get guidance whenever needed.
+                Shape services around your goals.
               </p>
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
               <Code2 className="text-blue-300" size={28} />
-              <h3 className="mt-5 text-xl font-black">Projects</h3>
+              <h3 className="mt-5 text-xl font-black">Build</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Apply your skills practically.
+                Create skills or digital solutions.
               </p>
             </div>
 
             <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md">
               <Rocket className="text-blue-300" size={28} />
-              <h3 className="mt-5 text-xl font-black">Growth</h3>
+              <h3 className="mt-5 text-xl font-black">Grow</h3>
               <p className="mt-2 text-sm leading-6 text-slate-400">
-                Keep learning and improving.
+                Move forward with confidence.
               </p>
             </div>
           </div>
@@ -654,19 +629,19 @@ const WhyUs = () => {
       </section>
 
       {/* ================= CTA ================= */}
-      <section className="px-5 py-20 sm:px-8 lg:px-12">
+      <section className="px-5 py-16 sm:px-8 lg:px-12">
         <div className="brand-gradient mx-auto max-w-6xl overflow-hidden rounded-3xl p-8 text-center text-white shadow-2xl shadow-blue-500/20 sm:p-12 lg:p-16">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/15">
             <Rocket size={30} />
           </div>
 
           <h2 className="mt-6 text-3xl font-black sm:text-4xl">
-            Ready to Build Your Skills?
+            Ready for Your Next Step?
           </h2>
 
           <p className="mx-auto mt-4 max-w-2xl leading-7 text-blue-100">
-            Start your learning journey with Indian Institute of Skills &
-            Language and take the next step towards your goals.
+            Explore a practical course or discuss digital services for your
+            business. IISL will help you find a next step that fits your goals.
           </p>
 
           <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
@@ -682,8 +657,8 @@ const WhyUs = () => {
               href="/contact"
               className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-7 py-3.5 font-bold text-white transition hover:bg-white/20"
             >
-              Contact IISL
-              <MessageCircle size={18} />
+              Explore Agency Services
+              <BriefcaseBusiness size={18} />
             </a>
           </div>
         </div>
@@ -694,15 +669,17 @@ const WhyUs = () => {
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 text-center sm:flex-row sm:text-left">
           <div>
             <h3 className="font-black text-slate-900">
-              Indian Institute of Skills & Language
+              Indian Institute of Skills & Languages | IISL Digital
             </h3>
 
             <p className="mt-1 text-sm text-slate-500">
-              Practical Learning • Skill Development • Career Preparation
+              Practical Learning • Digital Services • Growth
             </p>
           </div>
 
-          <p className="text-sm text-slate-500">Learn Today. Grow Tomorrow.</p>
+          <p className="text-sm text-slate-500">
+            Skills for people. Digital growth for businesses.
+          </p>
         </div>
       </section>
     </div>

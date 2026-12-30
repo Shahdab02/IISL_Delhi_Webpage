@@ -179,7 +179,7 @@ const Team = () => {
 
         <div className="absolute -right-20 bottom-0 h-80 w-80 rounded-full bg-blue-600/20 blur-3xl" />
 
-        <div className="relative mx-auto max-w-7xl px-6 py-20 sm:px-8 lg:px-10 lg:py-28">
+        <div className="relative mx-auto max-w-7xl px-6 py-16 sm:px-8 lg:px-10 lg:py-20">
           <div className="max-w-4xl">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-medium text-blue-300 backdrop-blur">
               <Users size={17} />
@@ -224,7 +224,7 @@ const Team = () => {
       </section>
 
       {/*HIGHLIGHTS SECTION*/}
-      <section className="bg-slate-50 py-16 sm:py-20">
+      <section className="bg-slate-50 py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
           <div className="mx-auto mb-12 max-w-3xl text-center">
             <span className="text-sm font-bold uppercase tracking-[0.2em] text-blue-600">
@@ -269,9 +269,9 @@ const Team = () => {
       </section>
 
       {/*TEAM SECTION*/}
-      <section id="team" className="scroll-mt-20 bg-white py-20 sm:py-24">
+      <section id="team" className="scroll-mt-20 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
-          <div className="mx-auto mb-14 max-w-3xl text-center">
+          <div className="mx-auto mb-10 max-w-3xl text-center">
             <span className="inline-flex items-center gap-2 rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-600">
               <Sparkles size={16} />
               Our Leadership
@@ -454,7 +454,7 @@ const Team = () => {
       {/* career suports */}
       <section
         id="support"
-        className="scroll-mt-20 bg-slate-950 py-20 sm:py-24"
+        className="scroll-mt-20 bg-slate-950 py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-6 sm:px-8 lg:px-10">
           <div className="grid items-center gap-12 lg:grid-cols-2">
@@ -518,7 +518,7 @@ const Team = () => {
       </section>
 
     
-      <section className="bg-linear-to-b from-slate-950 to-blue-950 py-20">
+      <section className="bg-linear-to-b from-slate-950 to-blue-950 py-16">
         <div className="mx-auto max-w-4xl px-6 text-center sm:px-8">
           <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-blue-300">
             <Target size={30} />

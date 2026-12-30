@@ -6,16 +6,22 @@ import Navbar from "./Component/Navbar/Navbar";
 import Footer from "./Component/Footer/Footer";
 import Home from "./Pages/Home/Home";
 import { getCourseBySlug } from "./Pages/Course/courseData";
+import { getServiceBySlug } from "./Pages/TechService/serviceData";
 
 const About = lazy(() => import("./Pages/About/About"));
 const Course = lazy(() => import("./Pages/Course/Course"));
 const CourseDetail = lazy(() => import("./Pages/Course/CourseDetail"));
+const ServiceDetail = lazy(() => import("./Pages/TechService/ServiceDetail"));
 const Admission = lazy(() => import("./Pages/Admission/Admission"));
 const Contact = lazy(() => import("./Pages/Contact/Contact"));
 const WhyUs = lazy(() => import("./Pages/WhyUs/WhyUs"));
 const Media = lazy(() => import("./Pages/Media/Media"));
 const TechService = lazy(() => import("./Pages/TechService/TechService"));
 const Careers = lazy(() => import("./Pages/Careers/Careers"));
+const PrivacyPolicy = lazy(() => import("./Pages/Legal/PrivacyPolicy"));
+const TermsAndConditions = lazy(
+  () => import("./Pages/Legal/TermsAndConditions"),
+);
 
 const pageMetadata = {
   "/": {
@@ -81,6 +87,18 @@ const pageMetadata = {
     keywords:
       "IISL careers, jobs in Rohini Delhi, digital marketing jobs Delhi, teaching jobs Delhi",
   },
+  "/privacy-policy": {
+    title: "Privacy Policy | IISL Delhi",
+    description:
+      "Read how IISL handles information submitted through course, admission, career and digital agency enquiries.",
+    keywords: "IISL privacy policy, IISL data privacy",
+  },
+  "/terms-and-conditions": {
+    title: "Terms & Conditions | IISL Delhi",
+    description:
+      "Review the terms for using the IISL website and information about course admissions and digital agency services.",
+    keywords: "IISL terms and conditions, IISL website terms",
+  },
 };
 
 function AppContent() {
@@ -92,12 +110,22 @@ function AppContent() {
       ? location.pathname.slice("/courses/".length)
       : "";
     const course = getCourseBySlug(courseSlug);
+    const serviceSlug = location.pathname.startsWith("/tech-services/")
+      ? location.pathname.slice("/tech-services/".length)
+      : "";
+    const service = getServiceBySlug(serviceSlug);
     const metadata = course
       ? {
           title: `${course.title} Course in Rohini, Delhi | IISL`,
           description: `${course.overview} Explore the ${course.duration} course roadmap, syllabus, practical projects and career directions at IISL Delhi.`,
           keywords: `${course.title} course Rohini, ${course.title} course Delhi, ${course.title} syllabus, ${course.title} course duration, ${course.title} career opportunities, training institute Rohini, IISL Delhi`,
         }
+      : service
+        ? {
+            title: `${service.title} Services in Rohini, Delhi | IISL`,
+            description: service.description,
+            keywords: `${service.title}, ${service.title} Rohini Delhi, IISL Digital`,
+          }
       : pageMetadata[location.pathname] ?? pageMetadata["/"];
     const pageUrl = new URL(location.pathname, window.location.origin).href;
     const description = document.querySelector('meta[name="description"]');
@@ -194,8 +222,11 @@ function AppContent() {
         <Suspense fallback={null}>
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/Agency-service" element={<TechService />} />
             <Route path="/tech-service" element={<TechService />} />
+            <Route
+              path="/tech-services/:slug"
+              element={<ServiceDetail />}
+            />
             <Route path="/about" element={<About />} />
             <Route path="/why-us" element={<WhyUs />} />
             <Route path="/courses/:slug" element={<CourseDetail />} />
@@ -204,6 +235,14 @@ function AppContent() {
             <Route path="/admission" element={<Admission />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/careers" element={<Careers />} />
+            <Route
+              path="/privacy-policy"
+              element={<PrivacyPolicy />}
+            />
+            <Route
+              path="/terms-and-conditions"
+              element={<TermsAndConditions />}
+            />
             <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>

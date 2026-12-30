@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import {
+  ArrowUpRight,
   Clock3,
   Mail,
   MapPin,
@@ -7,14 +8,17 @@ import {
   Phone,
 } from "lucide-react";
 import logo from "../../assets/optimized/logo.jpg";
+import { serviceCategories } from "../../Pages/TechService/serviceData";
+
+const featuredServiceCategories = serviceCategories.slice(0, 6);
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="mt-16 bg-[#071b38] text-white">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-12 lg:py-16">
-        <div className="grid gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <footer className="mt-10 bg-[#071b38] text-white md:mt-16">
+      <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8 sm:py-12 lg:px-12 lg:py-16">
+        <div className="grid gap-8 lg:grid-cols-[1.1fr_0.9fr] lg:items-start lg:gap-16">
           <div>
             <div className="flex items-center gap-4">
               <img
@@ -36,21 +40,19 @@ const Footer = () => {
               </div>
             </div>
 
-            <p className="mt-6 max-w-xl text-sm leading-7 text-white/70">
+            <p className="mt-4 max-w-xl text-sm leading-6 text-white/70 sm:mt-6 sm:leading-7">
               IISL brings together practical, career-focused training for
               learners and digital services that help businesses build and grow
               their online presence.
             </p>
 
-            <div className="mt-10 grid gap-8 border-t border-white/10 pt-8 sm:grid-cols-2">
+            <div className="mt-7 grid grid-cols-2 gap-5 border-t border-white/10 pt-6 sm:mt-10 sm:gap-8 sm:pt-8 lg:grid-cols-3">
               <div>
-                <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-white">
+                <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-white sm:mb-4 sm:text-sm">
                   Quick Links
                 </h4>
-                <ul className="space-y-3 text-sm text-white/65">
-                  <li><Link to="/" className="transition-colors hover:text-[#4DA3FF]">Home</Link></li>
+                <ul className="space-y-2.5 text-xs leading-5 text-white/65 sm:space-y-3 sm:text-sm">
                   <li><Link to="/about" className="transition-colors hover:text-[#4DA3FF]">About</Link></li>
-                  <li><Link to="/why-us" className="transition-colors hover:text-[#4DA3FF]">Why Us</Link></li>
                   <li><Link to="/courses" className="transition-colors hover:text-[#4DA3FF]">Courses</Link></li>
                   <li><Link to="/tech-service" className="transition-colors hover:text-[#4DA3FF]">Digital Agency Services</Link></li>
                   <li><Link to="/careers" className="transition-colors hover:text-[#4DA3FF]">Careers</Link></li>
@@ -60,23 +62,51 @@ const Footer = () => {
               </div>
 
               <div>
-                <h4 className="mb-4 text-sm font-bold uppercase tracking-[0.16em] text-white">
+                <h4 className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-white sm:mb-4 sm:text-sm">
                   Programs
                 </h4>
-                <ul className="space-y-3 text-sm text-white/65">
+                <ul className="space-y-2.5 text-xs leading-5 text-white/65 sm:space-y-3 sm:text-sm">
                   <li><a href="#" className="transition-colors hover:text-[#4DA3FF]">Professional Courses</a></li>
                   <li><a href="#" className="transition-colors hover:text-[#4DA3FF]">Career Guidance</a></li>
                   <li><a href="#" className="transition-colors hover:text-[#4DA3FF]">Live Projects</a></li>
                   <li><a href="#" className="transition-colors hover:text-[#4DA3FF]">Placement Support</a></li>
                   <li><a href="#" className="transition-colors hover:text-[#4DA3FF]">Admission Help</a></li>
+                  <li><Link to="/contact" className="transition-colors hover:text-[#4DA3FF]">Course Enquiry</Link></li>
+                </ul>
+              </div>
+
+              <div className="col-span-2 rounded-2xl border border-white/10 bg-white/[0.035] p-4 sm:p-5 lg:col-span-1 lg:border-0 lg:bg-transparent lg:p-0">
+                <div className="mb-3 flex items-center justify-between gap-3 sm:mb-4">
+                  <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-white sm:text-sm">
+                    Tech Services
+                  </h4>
+                  <Link
+                    to="/tech-service"
+                    className="inline-flex items-center gap-1 text-xs font-semibold text-[#4DA3FF] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-[#4DA3FF]"
+                  >
+                    View all
+                    <ArrowUpRight size={14} aria-hidden="true" />
+                  </Link>
+                </div>
+                <ul className="grid grid-cols-2 gap-x-3 gap-y-1 text-xs leading-5 text-white/70 sm:grid-cols-3 sm:gap-x-4 sm:gap-y-2 sm:text-sm lg:grid-cols-1 lg:gap-y-1">
+                  {featuredServiceCategories.map((service) => (
+                    <li key={service.slug}>
+                      <Link
+                        to={`/tech-services/${service.slug}`}
+                        className="block rounded-md px-2 py-1 transition-colors hover:bg-white/[0.06] hover:text-[#4DA3FF] focus-visible:outline-2 focus-visible:outline-[#4DA3FF]"
+                      >
+                        {service.shortTitle ?? service.title}
+                      </Link>
+                    </li>
+                  ))}
                 </ul>
               </div>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 sm:p-8">
+          <div className="rounded-3xl border border-white/10 bg-white/[0.04] p-5 sm:p-8">
             <h4 className="text-lg font-bold text-white">Contact Us</h4>
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-2 gap-4 sm:mt-6 sm:gap-5">
               <div className="flex items-start gap-3">
                 <MapPin size={19} className="mt-0.5 shrink-0 text-[#4DA3FF]" />
                 <p className="text-sm leading-6 text-white/70">
@@ -118,17 +148,17 @@ const Footer = () => {
               </div>
             </div>
 
-            <div className="mt-8 border-t border-white/10 pt-6">
+            <div className="mt-6 border-t border-white/10 pt-5 sm:mt-8 sm:pt-6">
               <h5 className="text-sm font-bold uppercase tracking-[0.16em] text-white">
                 Follow Us
               </h5>
-              <div className="mt-4 flex flex-wrap gap-3">
+              <div className="mt-4 flex flex-wrap gap-2 sm:gap-3">
                 <a
                   href="https://wa.me/919310772538"
                   target="_blank"
                   rel="noreferrer"
                   aria-label="WhatsApp"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white sm:px-4 sm:text-sm"
                 >
                   <MessageCircle
                     size={17}
@@ -142,7 +172,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Instagram"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white sm:px-4 sm:text-sm"
                 >
                   <svg
                     aria-hidden="true"
@@ -175,7 +205,7 @@ const Footer = () => {
                   target="_blank"
                   rel="noreferrer"
                   aria-label="Facebook"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-4 py-2 text-sm text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 px-3 py-2 text-xs text-white/70 transition-colors hover:border-[#4DA3FF] hover:text-white sm:px-4 sm:text-sm"
                 >
                   <span aria-hidden="true" className="text-base font-black leading-none text-[#1877F2]">
                     f
@@ -187,12 +217,12 @@ const Footer = () => {
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 text-sm text-white/55 md:flex-row">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-5 text-xs text-white/55 sm:flex-row sm:items-center sm:text-sm">
           <p>© {currentYear} IISL. All rights reserved.</p>
-          <div className="flex items-center gap-5">
-            <a href="#" className="transition-colors hover:text-white">Privacy Policy</a>
-            <a href="#" className="transition-colors hover:text-white">Terms</a>
-            <a href="#" className="transition-colors hover:text-white">Support</a>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <Link to="/privacy-policy" className="transition-colors hover:text-white">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="transition-colors hover:text-white">Terms & Conditions</Link>
+            <Link to="/contact" className="transition-colors hover:text-white">Support</Link>
           </div>
         </div>
       </div>
@@ -201,3 +231,5 @@ const Footer = () => {
 };
 
 export default Footer;
+
+

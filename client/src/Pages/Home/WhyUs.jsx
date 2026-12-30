@@ -15,7 +15,6 @@ import {
   Users,
   Sparkles,
   CheckCircle2,
-  GraduationCap,
   BookOpen,
 } from "lucide-react";
 
@@ -25,35 +24,35 @@ const reasons = [
     number: "01",
     title: "Learn by Doing",
     description:
-      "Build real-world confidence through hands-on computer training, practical assignments, and industry-focused projects.",
-    tag: "Practical Learning",
+      "Build useful skills through computer-based practice, assignments and projects at our Rohini institute.",
+    tag: "For Learners",
     color: "amber",
   },
   {
     icon: Users,
     number: "02",
-    title: "Personalized Mentorship",
+    title: "Guidance Along the Way",
     description:
-      "Get individual attention, expert guidance, and continuous support from experienced trainers throughout your journey.",
-    tag: "Expert Guidance",
-    color: "blue",
-  },
-  {
-    icon: Target,
-    number: "03",
-    title: "Career-Focused Skills",
-    description:
-      "Develop in-demand technical, digital, and communication skills designed to prepare you for today's competitive world.",
-    tag: "Skill Development",
+      "Get help understanding course options, learning steps and ways to prepare for your next goal.",
+    tag: "For Learners",
     color: "blue",
   },
   {
     icon: BriefcaseBusiness,
-    number: "04",
-    title: "Career & Placement Support",
+    number: "03",
+    title: "Digital Services for Business",
     description:
-      "Move forward with resume guidance, interview preparation, career mentoring, and dedicated placement assistance.",
-    tag: "Career Growth",
+      "Explore websites, SEO, digital advertising, e-commerce and social media support for your business.",
+    tag: "For Businesses",
+    color: "blue",
+  },
+  {
+    icon: Target,
+    number: "04",
+    title: "Scoped Around Your Goals",
+    description:
+      "Discuss your requirements with our team and receive a proposal shaped around scope and deliverables.",
+    tag: "For Businesses",
     color: "orange",
   },
 ];
@@ -95,7 +94,7 @@ const WhyUs = () => {
   return (
     <section
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-[#f8fafc] py-16 sm:py-20 lg:py-24"
+      className="relative isolate overflow-hidden bg-[#f8fafc] py-12 sm:py-16 lg:py-20"
     >
       {/* Animated background decorations */}
       <motion.div
@@ -192,10 +191,9 @@ const WhyUs = () => {
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-              At Indian Institute Skills & Language, we go beyond
-              traditional classroom learning. We empower students
-              with practical knowledge, professional skills, and
-              the confidence to build a successful future.
+              IISL combines practical training for learners with tailored
+              digital services for businesses. Choose a course to build skills,
+              or partner with IISL Digital to grow online.
             </p>
           </motion.div>
 
@@ -364,29 +362,28 @@ const WhyUs = () => {
           <div className="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
             <div className="max-w-2xl">
               <div className="mb-4 flex items-center gap-2 text-amber-300">
-                <GraduationCap size={19} />
+                <BriefcaseBusiness size={19} />
                 <span className="text-xs font-bold uppercase tracking-[0.15em]">
-                  Your Future Starts Here
+                  For Learners & Businesses
                 </span>
               </div>
 
               <h3 className="text-2xl font-extrabold leading-tight sm:text-3xl">
-                Learn Skills Today.
+                Build Skills.
                 <span className="text-amber-400">
-                  {" "}Lead Tomorrow.
+                  {" "}Grow Online.
                 </span>
               </h3>
 
               <p className="mt-3 max-w-xl text-sm leading-7 text-slate-300">
-                Join IISL and take your first step toward practical
-                learning, professional growth, and exciting career
-                opportunities.
+                Explore practical courses or discuss website, SEO, advertising,
+                e-commerce and social media services for your business.
               </p>
             </div>
 
             <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
               <motion.a
-                href="/admission"
+                href="/tech-service"
                 whileHover={
                   shouldReduceMotion
                     ? {}
@@ -408,7 +405,7 @@ const WhyUs = () => {
                     }}
                   />
                 )}
-                Apply for Admission
+                Explore Agency Services
                 <ArrowRight size={18} />
               </motion.a>
 
@@ -448,10 +445,10 @@ const WhyUs = () => {
         >
           {[
             "Hands-on Training",
-            "Expert Mentorship",
-            "Career Guidance",
-            "Placement Support",
-          ].map((item, index) => (
+            "Trainer Guidance",
+            "Custom Agency Scope",
+            "Requirement-Based Pricing",
+          ].map((item) => (
             <motion.div
               key={item}
               whileHover={shouldReduceMotion ? {} : { y: -3 }}

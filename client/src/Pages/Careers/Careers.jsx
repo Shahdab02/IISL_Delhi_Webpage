@@ -223,7 +223,7 @@ const Careers = () => {
           />
         </div>
 
-        <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:px-3 lg:py-28">
+        <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[1.15fr_.85fr] lg:px-3 lg:py-20">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-semibold text-[#93c5fd] backdrop-blur">
               <Sparkles size={16} />
@@ -336,7 +336,7 @@ const Careers = () => {
       {/* OPENINGS SECTION */}
       <section
         id="open-roles"
-        className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-3 lg:py-24"
+        className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-3 lg:py-20"
       >
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
           <div>
@@ -473,7 +473,7 @@ const Careers = () => {
       </section>
 
       {/* WHY IISL */}
-      <section className="bg-white py-16 sm:py-20">
+      <section className="bg-white py-14 sm:py-16">
         <div className="mx-auto max-w-7xl px-5 sm:px-8 lg:px-3">
           <div className="mx-auto max-w-2xl text-center">
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0B3D91]">
@@ -513,7 +513,7 @@ const Careers = () => {
       </section>
 
       {/* HIRING PROCESS */}
-      <section className="mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:px-3 lg:py-20">
+      <section className="mx-auto max-w-7xl px-5 py-14 sm:px-8 lg:px-3 lg:py-16">
         <div className="text-center">
           <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#0B3D91]">
             How to Join
@@ -557,7 +557,7 @@ const Careers = () => {
       {/* CAREER APPLICATION */}
       <section
         id="career-application"
-        className="border-y border-slate-200 bg-white py-16 sm:py-20"
+        className="border-y border-slate-200 bg-white py-14 sm:py-16"
       >
         <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-[.75fr_1.25fr] lg:px-3">
           {/* CONTACT DETAILS */}

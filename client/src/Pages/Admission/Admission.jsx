@@ -155,8 +155,8 @@ const Admission = () => {
           <div className="absolute -bottom-50 left-[35%] w-125 h-125 rounded-full bg-[#4DA3FF]/20 blur-3xl" />
         </div>
 
-        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-24 w-full">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+        <div className="relative max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-16 w-full">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             {/* Hero Content */}
             <div>
               <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 text-[#4DA3FF] text-sm font-semibold">
@@ -314,7 +314,7 @@ const Admission = () => {
       {/*ADMISSION PROCESS */}
       <section
         id="process"
-        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-28"
+        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20"
       >
         <div className="text-center max-w-3xl mx-auto">
           <span className="text-[#0B3D91] font-bold text-sm uppercase tracking-widest">
@@ -365,7 +365,7 @@ const Admission = () => {
       {/*  BENEFITS*/}
       <section className="bg-slate-50 py-6">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
-          <div className="grid lg:grid-cols-2 gap-14 items-center">
+          <div className="grid lg:grid-cols-2 gap-10 items-center">
             <div>
               <span className="text-[#0B3D91] font-bold text-sm uppercase tracking-widest">
                 Why Start With Us?
@@ -453,7 +453,7 @@ const Admission = () => {
       {/*    ADMISSION FORM */}
       <section
         id="admission-form"
-        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-28"
+        className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-20"
       >
         <div className="grid lg:grid-cols-[0.8fr_1.2fr] gap-10 items-start">
           {/* LEFT INFO */}
@@ -756,7 +756,7 @@ const Admission = () => {
       </section>
 
       {/*  FINAL CTA */}
-      <section className="px-5 pb-24">
+      <section className="px-5 pb-16">
         <div className="brand-gradient max-w-6xl mx-auto rounded-3xl p-8 sm:p-12 lg:p-16 text-center relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-72 h-72 bg-white/10 rounded-full blur-3xl" />
 
